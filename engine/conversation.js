@@ -78,12 +78,7 @@ async function finishCoffee(carry){
   const id = U.cur, st = item(id), cid = S.cid;
   st.carry = carry; st.status = "reviewing"; st.err = null; render();
   try{
-    const v = await askJSON(`You are Ines, a mentor, writing a private journal note after a coffee with a new tech lead.
-${inesWeekData()}
-COFFEE TRANSCRIPT:
-${transcriptOf(st.msgs, {})}
-The lead's chosen focus for next week: "${carry}"
-Return ONLY JSON: {"takeaway":"1-2 sentences, warm and honest, addressed to the lead as 'you'","pattern":"one short sentence naming a pattern across their weeks, or empty string"}`);
+    const v = await askJSON(journalPrompt(st, carry));
     if (S.cid !== cid) return;   // campaign was reset or restored meanwhile
     S.journal.push({week:S.week, takeaway:(v && v.takeaway) || "", pattern:(v && v.pattern) || "", carry, courage:S.courage.slice(), rel:Object.fromEntries(teamIds().concat(["nina","ravi"]).filter(k => S.met[k]).map(k => [k, S.rel[k]]))});
     S.carry = carry; st.status = "done";

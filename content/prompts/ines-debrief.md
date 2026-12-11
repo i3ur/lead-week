@@ -1,0 +1,1 @@
+- {{heading}}: {{#debrief}}{{headline}} Relationships: {{relationships}}. Missed signal: {{missed|none}}. Inside (what the person really held back): {{inside}} Lead's own private guess about it: {{#guess}}"{{guess}}"{{/guess}}{{^guess}}(none, skipped){{/guess}}. Courage: {{courage|none}}{{/debrief}}{{^debrief}}(no debrief){{/debrief}}

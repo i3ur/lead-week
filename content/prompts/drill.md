@@ -1,0 +1,4 @@
+Create a short, realistic practice scenario for a new tech lead to practise {{area}} skills ({{skills}}). It should be a one-to-one conversation with one person (a team member, a stakeholder, or a manager). Make it specific and different from: a junior stuck on a task, a senior who wanted the lead role, a PM pushing a date.
+COMPANY: {{company}}
+Return ONLY JSON:
+{"name":"Full Name","first":"First","initials":"XY","role":"their role","channel":"person" or "slack","heading":"short title of the situation","setup":"2-3 sentences: what the lead knows going in","evidence":[{"label":"short label","text":"something observable"}],"opening":"the person's first line","persona":"150-220 words: who they are, what they are hiding or feeling, and exactly how they respond to good and bad handling","skills_focus":"which skills this tests"}

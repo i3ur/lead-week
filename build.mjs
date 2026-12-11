@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadContent } from "./tools/content.mjs";
+import { renderAllPrompts } from "./tools/check-prompts.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 // Show build problems as a plain list, without a stack trace.
@@ -27,6 +28,7 @@ const SLOTS = {
     "engine/resolve.js",
     "engine/platform.js",
     "engine/ai.js",
+    "engine/template.js",
     "engine/prompts.js",
     "engine/flow.js",
     "engine/conversation.js",
@@ -57,7 +59,9 @@ const read = f => {
 };
 
 // The content, as a script. "<" is escaped so no text can close the <script> tag.
-const contentScript = () => {
+let contentCache;
+const contentScript = () => contentCache || (contentCache = makeContentScript());
+const makeContentScript = () => {
   const engine = SLOTS.scripts.filter(f => f.startsWith("engine/")).map(read).join("");
   const json = JSON.stringify(loadContent(ROOT, engine)).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   return `/* Game content, built from content/ by build.mjs. Edit those files, not this. */\nconst CONTENT = ${json};\n`;
@@ -81,6 +85,11 @@ const html = read("index.html").replace(/^<!-- @(\w+) -->\n/gm, (_, name) => {
 });
 const unused = Object.keys(SLOTS).filter(s => !used.has(s));
 if (unused.length) throw new Error(`Slots missing from index.html: ${unused.map(s => "@" + s).join(", ")}`);
+
+// Render every prompt with sample campaigns; a slot the engine doesn't fill fails here.
+const scripts = SLOTS.scripts.filter(f => f !== "engine/main.js").map(part).join("");
+try { await renderAllPrompts(scripts); }
+catch (e) { throw new Error("Prompts don't render:\n  " + e.message); }
 
 fs.mkdirSync(path.join(ROOT, path.dirname(OUT)), {recursive: true});
 fs.writeFileSync(path.join(ROOT, OUT), html);

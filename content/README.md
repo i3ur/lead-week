@@ -10,6 +10,17 @@ Everything the game says and who is in it lives here, as JSON. After any change 
 | `coffee.json` | The Friday coffee with Ines, and the last week's titles |
 | `hiring.json` | The candidates, and each one's first-week 1:1 |
 | `branches.json` | Week 7 variants: the fallout of each week 4 decision option, and Maya staying or leaving |
+| `prompts/<name>.md` | Everything the game asks Claude: `character`, `group`, `coach`, `ines`, and the smaller parts they include |
+
+## Prompts
+
+Each file in `prompts/` is the exact text sent to Claude, with slots the engine fills:
+
+- `{{name}}` puts in a value, for example `{{first}}` (the person's first name) or `{{transcript}}`.
+- `{{name|fallback}}` uses the fallback text when the value is empty.
+- `{{#name}}…{{/name}}` keeps the text only when the value is set; `{{^name}}…{{/name}}` only when it isn't.
+
+Line breaks count, including those inside sections. You can reword anything freely. To use a new slot, the engine has to fill it (`engine/prompts.js`): the build renders every prompt for every situation and stops if a template uses a slot the engine doesn't fill.
 
 ## Adding things
 

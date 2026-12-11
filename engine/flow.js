@@ -57,10 +57,7 @@ async function startDrill(area){
   const pick = area === "any" ? Object.keys(AREAS)[Math.floor(Math.random()*4)] : area;
   const tok = U.practice = {kind:"drill", area:pick, generating:true, err:null}; go("drillgen");
   try{
-    const v = await askJSON(`Create a short, realistic practice scenario for a new tech lead to practise ${AREAS[pick].label} skills (${Object.values(AREAS[pick].skills).join(", ")}). It should be a one-to-one conversation with one person (a team member, a stakeholder, or a manager). Make it specific and different from: a junior stuck on a task, a senior who wanted the lead role, a PM pushing a date.
-COMPANY: ${company().text}
-Return ONLY JSON:
-{"name":"Full Name","first":"First","initials":"XY","role":"their role","channel":"person" or "slack","heading":"short title of the situation","setup":"2-3 sentences: what the lead knows going in","evidence":[{"label":"short label","text":"something observable"}],"opening":"the person's first line","persona":"150-220 words: who they are, what they are hiding or feeling, and exactly how they respond to good and bad handling","skills_focus":"which skills this tests"}`);
+    const v = await askJSON(drillPrompt(pick));
     if (U.practice !== tok) return;   // the player left the drill setup
     if (!v || !v.name || !v.opening || !v.persona) throw {code:"bad"};
     const key = "drill";
@@ -76,10 +73,7 @@ async function getHint(){
   const d = pr.d, st = pr.st;
   U.busy = true; drawMsgs(); drawFoot();
   try{
-    const t = await askText(`You are a leadership coach whispering a hint to a new tech lead in a practice conversation. Hidden truth: ${isGroup(d) ? d.hidden : (pr.ctx.inline && pr.ctx.inline[d.who]) || (personaOf(d.who, pr.ctx) + "\n" + d.hidden)}
-Conversation so far:
-${transcriptOf(st.msgs, pr.ctx)}
-Give ONE short hint (1-2 sentences) about what to pay attention to or try next. Don't give a script and don't reveal the hidden truth outright.`);
+    const t = await askText(hintPrompt(d, st, pr.ctx));
     st.msgs.push({who:"hint", text:t.trim()}); pr.hints--;
   }catch(e){ U.banner = "Your coach couldn't give a hint just now. Try again."; }
   U.busy = false; drawMsgs(); drawBanner(); drawFoot();

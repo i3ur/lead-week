@@ -8,6 +8,7 @@
 //   coffee.json        the Friday coffee every week ends with, and the last week's titles
 //   hiring.json        candidates, and each one's first-week 1:1 text
 //   branches.json      week 7 variants: fallout of the week 4 decision, Maya stays or leaves
+//   prompts/<name>.md  what the game asks Claude, with {{slots}} the engine fills (see engine/template.js)
 import fs from "node:fs";
 import path from "node:path";
 
@@ -197,6 +198,28 @@ export function loadContent(root, engineSource){
     evidence(m.evidence, at);
   }
 
+  /* ---------- prompts ---------- */
+  // Each file is one template; its last line break is dropped. Here only the
+  // syntax is checked; tools/check-prompts.mjs checks the slots against the engine.
+  const prompts = {};
+  const promptDir = path.join(dir, "prompts");
+  for (const f of fs.existsSync(promptDir) ? fs.readdirSync(promptDir).filter(f => f.endsWith(".md")).sort() : []){
+    const rel = `prompts/${f}`, at = `content/${rel}`;
+    used.add(rel);
+    const t = fs.readFileSync(path.join(promptDir, f), "utf8").replace(/\n$/, "");
+    prompts[f.slice(0, -3)] = t;
+    const open = [];
+    for (const m of t.matchAll(/\{\{([#^/]?)([^{}]*)\}\}/g)){
+      const [, op, body] = m;
+      const name = body.split("|")[0];
+      if (!/^\w+$/.test(name)) { err(at, `"{{${op}${body}}}" is not a valid slot: use {{name}}, {{name|fallback}}, {{#name}}, {{^name}} or {{/name}}`); continue; }
+      if (op && body.includes("|")) err(at, `"{{${op}${body}}}": only plain slots take a fallback`);
+      if (op === "#" || op === "^") open.push(name);
+      else if (op === "/" && open.pop() !== name) err(at, `"{{/${name}}}" doesn't close the section that is open`);
+    }
+    if (open.length) err(at, `section "{{#${open[open.length - 1]}}}" is never closed with {{/${open[open.length - 1]}}}`);
+  }
+
   /* ---------- the engine's own references ---------- */
   // Item ids the engine names in code (for special handling) must exist.
   for (const [, id] of engineSource.matchAll(/["'`](w\d+_[a-z0-9_]+)["'`]/g)){
@@ -212,5 +235,5 @@ export function loadContent(root, engineSource){
   const ordered = {};
   cast.forEach(id => ordered[id] = people[id]);
   return {scale: world.scale, cast, companies: world.companies, difficulties: world.difficulties, areas: world.areas,
-    people: ordered, weeks, coffee, hiring, branches};
+    people: ordered, weeks, coffee, hiring, branches, prompts};
 }
