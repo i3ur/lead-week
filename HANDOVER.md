@@ -6,15 +6,20 @@ For any agent (or person) continuing work on Lead Week. Read this first, then `R
 A single-file HTML leadership simulation, published as a private claude.ai Artifact (title "Lead Week"). The player is a new tech lead hired from outside into a payments team at a fictional company (Ledgerly) and plays 8 weeks. Each week has situations (chats, a group decision, an incident, a hire, an interview) and a Friday coffee with the mentor Ines. After each situation a coach gives a debrief. Characters, coach and Ines are all played by Claude via the artifact `sample` capability.
 
 ## Where things live
-- Source of truth: `index.html` in this repo.
+- Source of truth: the source files in this repo. `index.html` is only a template; `build.mjs` joins it with these into `dist/lead-week.html`, the file that is published and that players' Claude fetches (`SETUP.md`):
+  - `styles/`: `tokens.css` (design tokens, light and dark), `app.css`
+  - `content/content.js`: people, situations, companies, difficulties, skills, branches (to move to JSON next)
+  - `engine/`: state and db (`platform.js`), Claude calls (`ai.js`), prompts, debrief and week logic (`flow.js`), conversation, backup; `engine/views/` one file per screen
+- `dist/lead-week.html` is generated. Never edit it by hand; commit it with its sources.
 - Published as a private claude.ai Artifact (the owner keeps the URL). The repo copy and the artifact must be kept in sync by hand.
 - Capabilities: `sample`, `db`, `user`, `downloads`; runtime contract 0.2.96. See `MANIFEST.md`. When republishing, omit `capabilities` and `contract` so the stored values carry forward.
 
 ## How to change and publish
-1. Edit `index.html`.
-2. Publish the same file to the existing artifact URL (Artifact tool, `url` + `file_path`; small changes can go as `edits` old_str/new_str pairs). Read the live artifact first if it was changed elsewhere.
-3. Commit and push to GitHub. If the owner's Mac needs the file, copy it to `~/work/lead-week` (the Mac has no GitHub credentials in the sandbox shell; the owner pulls with their own).
-4. Do not put user data in the repo. Campaign saves live in the artifact db, per user.
+1. Edit the source files. A new file must be added to `SLOTS` in `build.mjs` (the build fails if one is missing).
+2. Run `node build.mjs`. It writes `dist/lead-week.html`.
+3. Publish `dist/lead-week.html` to the existing artifact URL (Artifact tool, `url` + `file_path`; small changes can go as `edits` old_str/new_str pairs). Read the live artifact first if it was changed elsewhere.
+4. Commit and push to GitHub, sources and `dist/lead-week.html` together. If the owner's Mac needs the file, copy it to `~/work/lead-week` (the Mac has no GitHub credentials in the sandbox shell; the owner pulls with their own).
+5. Do not put user data in the repo. Campaign saves live in the artifact db, per user.
 
 ## How to test (and the limits)
 - Claude only: if `window.claude.use` is missing after about 2 seconds, `boot()` shows a gate screen (`renderGate`, `U.gate`) and nothing else. To check the UI outside claude.ai (Playwright), inject a stub before the page loads, for example `window.claude = {use: () => Promise.resolve(null)}` with `addInitScript`; `sample` and `db` are then `null`, so characters cannot reply and nothing saves.
@@ -40,11 +45,11 @@ A single-file HTML leadership simulation, published as a private claude.ai Artif
 Week 1 played and liked by the owner. Weeks 2 to 8 are written but not yet played, so expect rough edges there.
 
 ## Ideas not done
-- Split content (people, scenarios, hidden truths, prompts) from the engine into data files with a small bundling step, so adding weeks or scenarios is easier.
+- Content split, remaining stages (stage 1, the build and CSS/JS files, is done): (2) content to JSON, checked by the build; (3) prompts to text templates with `{{slots}}`; (4) hard-coded rules and branches (skill deltas, debrief limits, week 7 Maya threshold, decision fallout) to `rules/` and `content/branches`. Keep item ids unchanged so saved campaigns still load.
 - Let the player review old guesses vs truth in one place (a "reads" log) as a skill trend.
 - Difficulty-linked reveal timing for the guess flow (for example Tough: reveal only at season end).
 
 ## Conventions
-- Keep it one self-contained file with no build step unless the content split above is done.
+- Players get one self-contained file (`dist/lead-week.html`); keep the build dependency-free (plain Node).
 - Keep the existing design tokens (light and dark, mobile first, 16px gutters). Small, targeted edits over rewrites.
 - Commit messages end with the usual attribution lines.

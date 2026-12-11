@@ -25,7 +25,7 @@ Then:
 1. Open the artifact and allow the access it asks for. That permission is how the characters, the coach and Ines talk to you, and how your progress is saved.
 2. Pick a difficulty and a company, then press **Start your Thursday**.
 
-If Claude can't fetch the files, download [`index.html`](index.html), attach it to the chat, and send the same message.
+If Claude can't fetch the files, download [`dist/lead-week.html`](dist/lead-week.html), attach it to the chat, and send the same message.
 
 Lead Week only runs as a Claude artifact. Opened as a plain web page, it shows a note pointing you to claude.ai instead of the game.
 
@@ -85,7 +85,7 @@ Replay any scene from a different moment, or generate **practice drills**, fresh
 
 ## Under the hood
 
-Lead Week is a single self-contained `index.html` with no build step and no dependencies. It runs as a [claude.ai](https://claude.ai) Artifact. Claude plays every character, the coach and the mentor, and progress is stored per user. Every call to Claude carries the full character, situation and conversation, so the game behaves the same in anyone's copy.
+Lead Week ships as one self-contained HTML file, [`dist/lead-week.html`](dist/lead-week.html), with no dependencies. The source is split into a template (`index.html`), styles (`styles/`), game content (`content/`) and the engine (`engine/`); `node build.mjs` joins them into that file. It runs as a [claude.ai](https://claude.ai) Artifact. Claude plays every character, the coach and the mentor, and progress is stored per user. Every call to Claude carries the full character, situation and conversation, so the game behaves the same in anyone's copy.
 
 Setup steps for Claude: [SETUP.md](SETUP.md) · Developer notes: [DESIGN.md](DESIGN.md) · [MANIFEST.md](MANIFEST.md) · [HANDOVER.md](HANDOVER.md)
 

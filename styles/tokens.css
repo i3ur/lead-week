@@ -1,0 +1,34 @@
+/* Layout idea: a calm after-hours office. One column, phone first; inbox items are calendar blocks with a marigold "status light" stripe. */
+:root{
+  --bg:#ECEEF1; --surface:#FFFFFF; --ink:#16202E; --muted:#5A6677; --line:#D6DBE2;
+  --accent:#A86400; --accent-soft:#F6E7CF; --accent-ink:#FFFFFF;
+  --you-bg:#16202E; --you-ink:#F2F4F7; --bad:#B3261E;
+  --maya:#2E6B5B; --maya-soft:#E1EFEA; --dev:#3A55A4; --dev-soft:#E3E8F6; --sam:#8A3F78; --sam-soft:#F3E3EF;
+  --priya:#9A4A1C; --priya-soft:#F6E6DB; --nina:#2C6C8C; --nina-soft:#DFEEF5; --ravi:#66661F; --ravi-soft:#EEEED9;
+  --ines:#8C3A4A; --ines-soft:#F5E1E5; --jonas:#4B5563; --jonas-soft:#E6E9EE; --aisha:#6A4C93; --aisha-soft:#ECE5F5;
+  --drill:#4B5563; --drill-soft:#E6E9EE; --sys:#5A6677; --sys-soft:#E6E9EE;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E141B; --surface:#161F29; --ink:#E6EBF1; --muted:#93A0B0; --line:#26323F;
+    --accent:#F2AA3C; --accent-soft:#3A2A12; --accent-ink:#1B1204; --you-bg:#E6EBF1; --you-ink:#121A23; --bad:#F2867E;
+    --maya:#6CC1A4; --maya-soft:#16302A; --dev:#8FA8F0; --dev-soft:#1A2240; --sam:#E29BD0; --sam-soft:#33192D;
+    --priya:#F0A27A; --priya-soft:#3A2216; --nina:#7EC3E6; --nina-soft:#13293A; --ravi:#CFCF7A; --ravi-soft:#2A2A14;
+    --ines:#E89AA8; --ines-soft:#34171D; --jonas:#AAB4C3; --jonas-soft:#222A35; --aisha:#B9A0E0; --aisha-soft:#261D38;
+    --drill:#AAB4C3; --drill-soft:#222A35; --sys:#93A0B0; --sys-soft:#1D2733;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E141B; --surface:#161F29; --ink:#E6EBF1; --muted:#93A0B0; --line:#26323F;
+  --accent:#F2AA3C; --accent-soft:#3A2A12; --accent-ink:#1B1204; --you-bg:#E6EBF1; --you-ink:#121A23; --bad:#F2867E;
+  --maya:#6CC1A4; --maya-soft:#16302A; --dev:#8FA8F0; --dev-soft:#1A2240; --sam:#E29BD0; --sam-soft:#33192D;
+  --priya:#F0A27A; --priya-soft:#3A2216; --nina:#7EC3E6; --nina-soft:#13293A; --ravi:#CFCF7A; --ravi-soft:#2A2A14;
+  --ines:#E89AA8; --ines-soft:#34171D; --jonas:#AAB4C3; --jonas-soft:#222A35; --aisha:#B9A0E0; --aisha-soft:#261D38;
+  --drill:#AAB4C3; --drill-soft:#222A35; --sys:#93A0B0; --sys-soft:#1D2733;
+  color-scheme:dark;
+}

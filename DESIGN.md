@@ -1,7 +1,9 @@
 # Design notes
 
-## Structure of index.html
-CONTENT (people `P`, situations `ITEMS`, `WEEKS`) -> STATE (`S` campaign, `I` item states) -> PLATFORM (db persistence) -> AI (`askText`, `askJSON`) -> PROMPTS (character, group, coach, Ines) -> DEBRIEF apply -> WEEK LOGIC -> views.
+## Structure
+`index.html` is a template with `<!-- @styles -->` and `<!-- @scripts -->` slots. `build.mjs` fills them, in the order its `SLOTS` list gives, and writes `dist/lead-week.html`. All scripts share one scope inside the template's wrapper.
+
+Runtime flow: CONTENT (people `P`, situations `ITEMS`, `WEEKS`) -> STATE (`S` campaign, `I` item states) -> PLATFORM (db persistence) -> AI (`askText`, `askJSON`) -> PROMPTS (character, group, coach, Ines) -> DEBRIEF apply -> WEEK LOGIC -> views.
 
 ## Rules that are not obvious
 - Relationship scale: Strained, Guarded, Neutral, Warming up, Trusting. Only the coach's debrief moves it.

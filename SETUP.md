@@ -5,7 +5,7 @@ A player has asked you to set up Lead Week, a leadership simulation game, as a C
 ## Steps
 
 1. Fetch the game file:
-   `https://raw.githubusercontent.com/i3ur/lead-week/main/index.html`
+   `https://raw.githubusercontent.com/i3ur/lead-week/main/dist/lead-week.html`
    If you can't fetch it, ask the player to download that file and attach it to the chat, then continue with the attached file.
 2. Publish the file as a **new artifact** titled **Lead Week**.
    - Publish it **exactly as it is**, byte for byte. Don't rewrite, shorten, reformat, fix, restyle or translate anything. The file is about 144 KB and that is expected.
