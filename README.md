@@ -18,16 +18,24 @@ Open a new chat on [claude.ai](https://claude.ai), paste this message and send i
 Please set up the Lead Week game for me as a Claude artifact. Follow the setup steps here: https://raw.githubusercontent.com/i3ur/lead-week/main/SETUP.md
 ```
 
+The message points Claude to [SETUP.md](SETUP.md). It tells Claude to publish the game file unchanged as your own artifact, with the access the game needs, and to send you the link.
+
 Then:
 
 1. Open the artifact and allow the access it asks for. That permission is how the characters, the coach and Ines talk to you, and how your progress is saved.
 2. Pick a difficulty and a company, then press **Start your Thursday**.
 
-If Claude can't fetch the file, download [`index.html`](index.html), attach it to the chat, and send the same message.
+If Claude can't fetch the files, download [`index.html`](index.html), attach it to the chat, and send the same message.
 
 Lead Week only runs as a Claude artifact. Opened as a plain web page, it shows a note pointing you to claude.ai instead of the game.
 
-Your copy is separate from everyone else's. To update it, download a backup from Settings first, then send the same message again. Your new copy starts fresh, so restore the backup from its welcome screen.
+**Updating to a newer version**
+
+Your copy is separate from everyone else's, and a new copy starts empty. To move to a newer version:
+
+1. In your current copy, open Settings and choose **Download my campaign**.
+2. Send the setup message again in a new chat.
+3. In the new copy, choose **Restore a backup** on the welcome screen and pick the file.
 
 ## What it feels like
 
@@ -66,7 +74,7 @@ Replay any scene from a different moment, or generate **practice drills**, fresh
 
 - **Company:** a 45-person *Startup*, a 400-person *Scale-up*, or the payments division of a 9,000-person *Enterprise bank*. Same people, very different politics.
 - **Difficulty:** *Supportive* (people open up faster), *Realistic*, or *Tough* (guarded people, sharper pushback, mistakes cost trust).
-- **Your data is yours.** Progress saves automatically, and you can download your whole campaign as a file.
+- **Your data is yours.** Progress saves automatically to your Claude account. You can download your whole campaign as a file and restore it later, in the same copy or a new one.
 
 ## Who it's for
 
@@ -77,7 +85,7 @@ Replay any scene from a different moment, or generate **practice drills**, fresh
 
 ## Under the hood
 
-Lead Week is a single self-contained `index.html` with no build step and no dependencies. It runs as a [claude.ai](https://claude.ai) Artifact. Claude plays every character, the coach and the mentor, and progress is stored per user. Outside a claude.ai artifact the page shows only a note pointing to claude.ai.
+Lead Week is a single self-contained `index.html` with no build step and no dependencies. It runs as a [claude.ai](https://claude.ai) Artifact. Claude plays every character, the coach and the mentor, and progress is stored per user. Every call to Claude carries the full character, situation and conversation, so the game behaves the same in anyone's copy.
 
 Setup steps for Claude: [SETUP.md](SETUP.md) · Developer notes: [DESIGN.md](DESIGN.md) · [MANIFEST.md](MANIFEST.md) · [HANDOVER.md](HANDOVER.md)
 
