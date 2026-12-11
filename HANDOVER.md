@@ -1,0 +1,49 @@
+# Handover
+
+For any agent (or person) continuing work on Lead Week. Read this first, then `README.md`, `MANIFEST.md`, `DESIGN.md`.
+
+## What this is
+A single-file HTML leadership simulation, published as a private claude.ai Artifact (title "Lead Week"). The player is a new tech lead hired from outside into a payments team at a fictional company (Ledgerly) and plays 8 weeks. Each week has situations (chats, a group decision, an incident, a hire, an interview) and a Friday coffee with the mentor Ines. After each situation a coach gives a debrief. Characters, coach and Ines are all played by Claude via the artifact `sample` capability.
+
+## Where things live
+- Source of truth: `index.html` in this repo.
+- Published as a private claude.ai Artifact (the owner keeps the URL). The repo copy and the artifact must be kept in sync by hand.
+- Capabilities: `sample`, `db`, `user`, `downloads`; runtime contract 0.2.96. See `MANIFEST.md`. When republishing, omit `capabilities` and `contract` so the stored values carry forward.
+
+## How to change and publish
+1. Edit `index.html`.
+2. Publish the same file to the existing artifact URL (Artifact tool, `url` + `file_path`; small changes can go as `edits` old_str/new_str pairs). Read the live artifact first if it was changed elsewhere.
+3. Commit and push to GitHub. If the owner's Mac needs the file, copy it to `~/work/lead-week` (the Mac has no GitHub credentials in the sandbox shell; the owner pulls with their own).
+4. Do not put user data in the repo. Campaign saves live in the artifact db, per user.
+
+## How to test (and the limits)
+- Outside claude.ai the page loads but `sample` and `db` are `null`: UI can be checked (Playwright works), characters cannot reply and nothing saves.
+- Real behaviour (character replies, debriefs, saves, the coffee) can only be checked by the owner on claude.ai while signed in. Say plainly what you could not run.
+- Errors from the coach surface with their code, for example `[invalid_json]`, via `debriefErr`. Ask the owner for that text first when something fails.
+
+## Gotchas that already cost time
+- **db data is read-only.** Anything loaded from the db must be deep-copied (`JSON.parse(JSON.stringify(...))`) before it is mutated. The bug showed as `Cannot assign to read only property 'dev'` and broke every debrief. Fixed in `boot()`; keep it that way for any new loaded state.
+- **A failed debrief message is saved with the item.** It stays on screen until the player presses Try again, so an old message does not prove the bug still exists.
+- **The coach returns one big JSON object.** Keep the reply short (the prompt says under 700 words) or it gets cut off and fails as `invalid_json`.
+- **Nested template literals.** Most prompts and views are big template strings; watch for backticks and `${` inside them when editing.
+- **Practice vs real.** Practice drills and replays use a separate in-memory state and must never change the campaign (`applyDebrief` is skipped there).
+
+## Recent changes (Nov 2026)
+- Fixed the debrief crash (read-only db data); specific, code-bearing coach error messages.
+- Debrief "What X didn't say" is now guess-first: the player saves a private guess (`st.guess` on the item), the truth stays hidden until that week's coffee (`weekCoffeeDone`), Ines compares guesses with the truth (`inesWeekData`, `inesPrompt`). In practice drills it reveals right after the guess.
+- Settings has "Download my campaign": saves `{app, format:1, exported, campaign, items}` as JSON via the `downloads` capability. No import yet.
+- Repo created with README, MANIFEST, DESIGN, this file.
+
+## Status
+Week 1 played and liked by the owner. Weeks 2 to 8 are written but not yet played, so expect rough edges there.
+
+## Ideas not done
+- Split content (people, scenarios, hidden truths, prompts) from the engine into data files with a small bundling step, so adding weeks or scenarios is easier.
+- Let the player review old guesses vs truth in one place (a "reads" log) as a skill trend.
+- Difficulty-linked reveal timing for the guess flow (for example Tough: reveal only at season end).
+- Import of a campaign backup (export exists; restore does not). Restore would replace `S` and `I`, then `saveCampaign()` and `saveItem()` for each item.
+
+## Conventions
+- Keep it one self-contained file with no build step unless the content split above is done.
+- Keep the existing design tokens (light and dark, mobile first, 16px gutters). Small, targeted edits over rewrites.
+- Commit messages end with the usual attribution lines.

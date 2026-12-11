@@ -1,0 +1,12 @@
+# Design notes
+
+## Structure of index.html
+CONTENT (people `P`, situations `ITEMS`, `WEEKS`) -> STATE (`S` campaign, `I` item states) -> PLATFORM (db persistence) -> AI (`askText`, `askJSON`) -> PROMPTS (character, group, coach, Ines) -> DEBRIEF apply -> WEEK LOGIC -> views.
+
+## Rules that are not obvious
+- Relationship scale: Strained, Guarded, Neutral, Warming up, Trusting. Only the coach's debrief moves it.
+- Each person has a hidden state the player cannot see. It goes into the character prompt (to play it) and the coach prompt (to explain it).
+- Debrief "What X didn't say" is hidden until that week's Friday coffee. The player saves a private guess; Ines compares guesses with the truth. In practice drills it is revealed right after the guess.
+- Data read from the db comes back read-only. Always deep-copy on load (`JSON.parse(JSON.stringify(...))`), or later writes throw `Cannot assign to read only property`.
+- The coach must return one JSON object; the prompt asks for under 700 words to avoid truncation (`invalid_json`). Errors are shown with their code via `debriefErr`.
+- Every `sample` call is memoryless: the full persona, situation and transcript are sent each time.
