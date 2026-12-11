@@ -632,8 +632,8 @@ function persist(key, get){
     while (q.dirty){
       q.dirty = false;
       const v = get(); if (v === undefined) continue;   // stale write from a replaced campaign
-      try { await col().doc(key).set(JSON.parse(JSON.stringify(v))); }
-      catch(e){ if (e && e.code === "unavailable"){ await new Promise(r => setTimeout(r, 800 + Math.random()*800)); q.dirty = true; } else { U.saveNote = e && e.code === "quota_exceeded" ? "Storage is full, so new progress isn't being saved." : "Progress couldn't be saved just now."; drawSaveNote(); } }
+      try { await col().doc(key).set(JSON.parse(JSON.stringify(v))); if (U.saveErr){ U.saveErr = false; U.saveNote = null; drawSaveNote(); } }
+      catch(e){ if (e && e.code === "unavailable"){ await new Promise(r => setTimeout(r, 800 + Math.random()*800)); q.dirty = true; } else { U.saveErr = true; U.saveNote = e && e.code === "quota_exceeded" ? "Storage is full, so new progress isn't being saved." : "Progress couldn't be saved just now."; drawSaveNote(); } }
     }
     q.running = false;
   })();
@@ -661,8 +661,8 @@ async function boot(){
         const docs = snap.docs.map(d => [d.id, d.data()]);
         const camp = docs.find(([k]) => k === "campaign");
         if (camp && camp[1] && camp[1].cid){
-          S = Object.assign(freshCampaign(), JSON.parse(JSON.stringify(camp[1])));
-          docs.forEach(([k, v]) => { if (k.startsWith("i_") && v && v.cid === S.cid) { const st = JSON.parse(JSON.stringify(v)); delete st.cid; delete st.id; I[v.id] = st; } });
+          S = sanitizeCampaign(JSON.parse(JSON.stringify(camp[1])));
+          docs.forEach(([k, v]) => { if (k.startsWith("i_") && v && v.cid === S.cid) { const st = sanitizeItem(v.id, JSON.parse(JSON.stringify(v))); if (st){ delete st.cid; delete st.id; I[v.id] = st; } } });
           Object.values(I).forEach(st => { if (st.status === "reviewing" && !st.debrief) st.err = st.err || "The review was interrupted. Try again."; });
         }
         saveOK = true;
@@ -923,12 +923,13 @@ function practiceFromReplay(id, cut){
 }
 async function startDrill(area){
   const pick = area === "any" ? Object.keys(AREAS)[Math.floor(Math.random()*4)] : area;
-  U.practice = {kind:"drill", area:pick, generating:true, err:null}; go("drillgen");
+  const tok = U.practice = {kind:"drill", area:pick, generating:true, err:null}; go("drillgen");
   try{
     const v = await askJSON(`Create a short, realistic practice scenario for a new tech lead to practise ${AREAS[pick].label} skills (${Object.values(AREAS[pick].skills).join(", ")}). It should be a one-to-one conversation with one person (a team member, a stakeholder, or a manager). Make it specific and different from: a junior stuck on a task, a senior who wanted the lead role, a PM pushing a date.
 COMPANY: ${company().text}
 Return ONLY JSON:
 {"name":"Full Name","first":"First","initials":"XY","role":"their role","channel":"person" or "slack","heading":"short title of the situation","setup":"2-3 sentences: what the lead knows going in","evidence":[{"label":"short label","text":"something observable"}],"opening":"the person's first line","persona":"150-220 words: who they are, what they are hiding or feeling, and exactly how they respond to good and bad handling","skills_focus":"which skills this tests"}`);
+    if (U.practice !== tok) return;   // the player left the drill setup
     if (!v || !v.name || !v.opening || !v.persona) throw {code:"bad"};
     const key = "drill";
     const d = {id:"drill", week:S.week, type:"chat", who:key, channel:v.channel === "slack" ? "slack" : "", heading:v.heading, strip:"Practice · " + v.heading, end:"End conversation", cta:"Start",
@@ -936,7 +937,7 @@ Return ONLY JSON:
     U.practice = {kind:"drill", area:pick, d, info:v, active:true, st:{status:"active", msgs:[{who:key, text:v.opening}], left:false, phase:"chat", debrief:null, err:null, draft:""}, hints:2,
       ctx:{practice:true, inline:{[key]:`${v.name.toUpperCase()} (${v.role}). ${v.persona}`}, inlineNames:{[key]:v.first}, info:v}};
     go("scene");
-  }catch(e){ U.practice = {kind:"drill", area:pick, err:e && e.code === "no_claude" ? "Practice needs Claude. Open this page on claude.ai while signed in." : "Couldn't set up the drill. Try again."}; render(); }
+  }catch(e){ if (U.practice !== tok) return; U.practice = {kind:"drill", area:pick, err:e && e.code === "no_claude" ? "Practice needs Claude. Open this page on claude.ai while signed in." : "Couldn't set up the drill. Try again."}; render(); }
 }
 async function getHint(){
   const pr = U.practice; if (!pr || pr.hints <= 0 || U.busy) return;
@@ -1029,7 +1030,7 @@ async function startCoffee(){
 }
 
 async function finishCoffee(carry){
-  const id = U.cur, st = item(id);
+  const id = U.cur, st = item(id), cid = S.cid;
   st.carry = carry; st.status = "reviewing"; st.err = null; render();
   try{
     const v = await askJSON(`You are Ines, a mentor, writing a private journal note after a coffee with a new tech lead.
@@ -1038,6 +1039,7 @@ COFFEE TRANSCRIPT:
 ${transcriptOf(st.msgs, {})}
 The lead's chosen focus for next week: "${carry}"
 Return ONLY JSON: {"takeaway":"1-2 sentences, warm and honest, addressed to the lead as 'you'","pattern":"one short sentence naming a pattern across their weeks, or empty string"}`);
+    if (S.cid !== cid) return;   // campaign was reset or restored meanwhile
     S.journal.push({week:S.week, takeaway:(v && v.takeaway) || "", pattern:(v && v.pattern) || "", carry, courage:S.courage.slice(), rel:Object.fromEntries(teamIds().concat(["nina","ravi"]).filter(k => S.met[k]).map(k => [k, S.rel[k]]))});
     S.carry = carry; st.status = "done";
     if (S.week === 8) S.seasonDone = true;
@@ -1075,7 +1077,10 @@ async function startDebrief(){
   }
   if (!SAMPLE){ st.err = "Your coach can't be reached here. Open this page on claude.ai while signed in."; render(); return; }
   try{
-    st.debrief = normalizeDebrief(await askJSON(coachPrompt(d, st, ctx)), d);
+    const cid = S.cid;
+    const v = await askJSON(coachPrompt(d, st, ctx));
+    if (!practice && S.cid !== cid) return;   // campaign was reset or restored meanwhile
+    st.debrief = normalizeDebrief(v, d);
     st.status = "done";
     if (!practice){ applyDebrief(id, d, st); saveItem(id); }
   }catch(e){
@@ -1467,7 +1472,7 @@ function renderChat(){
   <div class="strip"><span class="mono">${esc(d.strip)}${d.type === "incident" ? ` · <span class="clock">${clockStr(st.clock)}</span>` : ""}</span>${practice ? `<span class="practice-tag">Practice</span>` : ""}</div>
   <main class="scroll" id="sc"><div class="msgs" id="msgs" aria-live="polite"></div></main>
   <div id="ban"></div><div id="foot"></div>`;
-  $("#end").onclick = () => { U.sheet = "end"; render(); };
+  $("#end").onclick = () => { if (U.busy) return; U.sheet = "end"; render(); };
   drawMsgs(); drawBanner(); drawFoot();
 }
 function msgHTML(m, group, ctx){
@@ -1524,6 +1529,7 @@ function drawFoot(){
   ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches){ e.preventDefault(); send(); } };
   $("#form").onsubmit = e => { e.preventDefault(); send(); };
   const hb = $("#hint"); if (hb) hb.onclick = getHint;
+  const eb = $("#end"); if (eb) eb.disabled = U.busy;
   if (!U.busy) ta.focus({preventScroll:true});
 }
 function size(ta){ ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; }
@@ -1605,6 +1611,7 @@ function replayFrom(cut){
   U.practice = practiceFromReplay(src, Math.max(cut, 0));
   if (base) U.practice.st.msgs = base.msgs.slice(0, Math.max(cut, 0)).filter(m => m.who !== "hint");
   U.practice.active = true; U.sheet = null;
+  if (d.type === "incident") U.practice.st.clock = 3 * U.practice.st.msgs.filter(m => m.who === "you").length;
   if (d.type === "decision" && cut <= 0){ U.practice.st.msgs = []; U.practice.st.choice = null; U.practice.st.rationale = ""; return go("decide"); }
   go("chat");
 }
@@ -1681,16 +1688,37 @@ async function exportCampaign(){
   }
 }
 /* ---------- import ---------- */
+// Loaded or restored data may be old, damaged or hand-edited: keep the shape the views expect.
+function sanitizeCampaign(c){
+  const def = freshCampaign(), out = Object.assign({}, def, c && typeof c === "object" ? c : {});
+  Object.keys(def).forEach(k => {
+    const a = def[k], b = out[k];
+    const ok = Array.isArray(a) ? Array.isArray(b) : (a && typeof a === "object") ? (b && typeof b === "object" && !Array.isArray(b)) : typeof b === typeof a;
+    if (!ok) out[k] = a;
+  });
+  out.settings = Object.assign({difficulty:"realistic", company:"scaleup"}, out.settings);
+  out.rel = Object.assign({}, def.rel, out.rel);
+  Object.keys(out.rel).forEach(k => { if (!SCALE.includes(out.rel[k])) out.rel[k] = def.rel[k] || "Neutral"; });
+  if (!Number.isInteger(out.week) || out.week < 1 || out.week > WEEKS.length) out.week = 1;
+  return out;
+}
+function sanitizeItem(id, st){
+  if (!ITEMS[id] || !st || typeof st !== "object" || Array.isArray(st)) return null;
+  const out = Object.assign(freshItem(id), st);
+  out.msgs = Array.isArray(out.msgs) ? out.msgs.filter(m => m && typeof m.who === "string" && typeof m.text === "string") : [];
+  if (out.debrief){ try { out.debrief = normalizeDebrief(out.debrief, defOf(id)); } catch(e){ out.debrief = null; if (out.status === "done" && !ITEMS[id].coffee){ out.status = "reviewing"; out.err = "This debrief couldn't be read. Try again."; } } }
+  return out;
+}
 function parseBackup(text){
   let d;
   try { d = JSON.parse(text); } catch(e){ return {err:"That isn't a Lead Week backup. The file couldn't be read as JSON."}; }
   if (!d || typeof d !== "object" || d.app !== "lead-week") return {err:"That isn't a Lead Week backup file."};
   if (typeof d.format !== "number" || d.format > 1) return {err:"This backup comes from a newer version of Lead Week. Update the app and try again."};
   const c = d.campaign;
-  if (!c || typeof c !== "object" || typeof c.cid !== "string" || !c.cid || typeof c.week !== "number" || !c.rel || typeof c.rel !== "object") return {err:"The backup is missing its campaign data."};
+  if (!c || typeof c !== "object" || typeof c.cid !== "string" || !c.cid || !Number.isInteger(c.week) || c.week < 1 || c.week > WEEKS.length || !c.rel || typeof c.rel !== "object") return {err:"The backup is missing its campaign data."};
   const items = d.items && typeof d.items === "object" && !Array.isArray(d.items) ? d.items : {};
   const clean = {};
-  Object.keys(items).forEach(id => { if (items[id] && typeof items[id] === "object" && !Array.isArray(items[id])) clean[id] = items[id]; });
+  Object.keys(items).forEach(id => { if (ITEMS[id] && items[id] && typeof items[id] === "object" && !Array.isArray(items[id])) clean[id] = items[id]; });
   const st = c.settings || {};
   const when = d.exported ? new Date(d.exported) : null;
   return {
@@ -1720,9 +1748,8 @@ function pickBackup(){
 async function applyImport(){
   const m = U.imp; if (!m || m.err) return;
   if (workRunning()){ U.imp = {err:BUSY_IMPORT}; render(); return; }
-  S = Object.assign(freshCampaign(), m.campaign);
-  S.settings = Object.assign({difficulty:"realistic", company:"scaleup"}, m.campaign.settings);
-  I = m.items;
+  S = sanitizeCampaign(m.campaign);
+  I = {}; Object.keys(m.items).forEach(id => { const st = sanitizeItem(id, m.items[id]); if (st) I[id] = st; });
   Object.values(I).forEach(st => { if (st.status === "reviewing" && !st.debrief) st.err = st.err || "The review was interrupted. Try again."; });
   U.imp = null; U.practice = null; U.sheet = null; U.tab = "week"; U.view = "home"; U.banner = null;
   saveCampaign(); Object.keys(I).forEach(saveItem); render();
