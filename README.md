@@ -10,16 +10,29 @@ Lead Week is a leadership simulator that lets you make those first mistakes some
 
 Lead Week runs on [claude.ai](https://claude.ai), where Claude plays every character. You need a Claude account. Each reply uses your own Claude usage, and a full week is roughly an hour of play. Your progress is saved to your account, not to this repo.
 
-**Run your own copy**
+**Set it up in one message**
 
-1. Download [`index.html`](index.html) from this repo.
-2. In a new claude.ai chat, attach the file and send: *"Publish this file as an artifact, exactly as it is, and don't change anything."*
-3. Open the artifact and allow the access it asks for. That permission is how the characters, the coach and Ines talk to you, and how your progress is saved.
-4. Pick a difficulty and a company, then press **Start your Thursday**.
+Open a new chat on [claude.ai](https://claude.ai), paste this message and send it:
+
+```text
+Please set up the Lead Week game for me as a Claude artifact.
+
+1. Fetch this file: https://raw.githubusercontent.com/i3ur/lead-week/main/index.html
+2. Publish it as a new artifact titled "Lead Week", exactly as it is. Don't rewrite, shorten, fix or restyle anything, even if the file looks long or odd.
+3. The page needs these artifact capabilities: sample (Claude plays the characters), db (saves my progress), user (keeps my progress separate) and downloads (backup files). Runtime contract: 0.2.96.
+4. Give me the link to the artifact when it's ready.
+```
+
+Then:
+
+1. Open the artifact and allow the access it asks for. That permission is how the characters, the coach and Ines talk to you, and how your progress is saved.
+2. Pick a difficulty and a company, then press **Start your Thursday**.
+
+If Claude can't fetch the file, download [`index.html`](index.html), attach it to the chat, and send the same message.
 
 Lead Week only runs as a Claude artifact. Opened as a plain web page, it shows a note pointing you to claude.ai instead of the game.
 
-Your copy is separate from everyone else's. To update it, repeat steps 1 and 2 with the newer file. Download a backup from Settings first.
+Your copy is separate from everyone else's. To update it, download a backup from Settings first, then send the same message again. Your new copy starts fresh, so restore the backup from its welcome screen.
 
 ## What it feels like
 
