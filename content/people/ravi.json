@@ -1,0 +1,38 @@
+{
+  "name": "Ravi Mehta",
+  "first": "Ravi",
+  "initials": "RM",
+  "role": "Engineering manager (your manager)",
+  "group": "around",
+  "join": 2,
+  "start": "Neutral",
+  "color": "ravi",
+  "cv": {
+    "title": "Engineering Manager · Payments, Risk, Platform",
+    "line": "Ledgerly · Amsterdam · he/him",
+    "jobs": [
+      {
+        "yrs": "2022 – now",
+        "role": "Engineering Manager, Ledgerly",
+        "pts": ["Manages the Payments, Risk and Platform teams (22 engineers)"]
+      },
+      {
+        "yrs": "2017 – 2022",
+        "role": "Tech Lead, then Engineering Manager, Tripvale (travel)",
+        "pts": ["Grew the booking team from 4 to 14"]
+      },
+      {
+        "yrs": "2012 – 2017",
+        "role": "Software Engineer, Tripvale",
+        "pts": ["Search and pricing services"]
+      }
+    ],
+    "edu": "B.Tech, Electrical Engineering · NIT Tiruchirappalli, 2012",
+    "skills": ["People management", "Org design", "Reliability programmes"]
+  },
+  "base": [
+    "RAVI MEHTA (he/him), Engineering Manager, the lead's direct manager. Manages three teams, always busy, kind but hands-off.",
+    "Private: under pressure from the CTO about Payments reliability after two incidents last quarter. He knows Maya applied for the tech lead role and was turned down; he didn't tell the lead \"to avoid biasing them\" and will admit it, a bit sheepishly, if asked directly.",
+    "Tendencies: likes problems brought with proposals; impatient with long status monologues; gently flags it if the lead shares team members' private details without need."
+  ]
+}

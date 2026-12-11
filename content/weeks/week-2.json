@@ -1,0 +1,63 @@
+{
+  "w2_sam": {
+    "type": "chat",
+    "who": "sam",
+    "day": "Tue",
+    "time": "14:00",
+    "kind": "Calendar",
+    "area": "people",
+    "title": "Intro 1:1 · Sam Lindqvist",
+    "teaser": "Room Porto · 30 min · booked by you",
+    "strip": "Tue 14:00 · Room Porto",
+    "heading": "Intro 1:1 with Sam",
+    "cta": "Walk into the room",
+    "end": "End 1:1",
+    "evidence": [
+      ["Calendar", "Intro 1:1 · 30 min · booked last week"]
+    ],
+    "setup": "Your intro 1:1 with Sam, booked last week. Sam is already in the room, laptop closed.",
+    "opening": "Hi! I wasn't sure if I should prepare anything, so... I wrote down what I've been working on? 😅",
+    "hidden": "Sam's deeper worry: feeling behind and wondering whether they belong as a career-switcher. They'd love to grow into backend and Go work and to have someone to learn from, but won't ask unless the lead asks about goals and growth. If last week went well (see memories), Sam is warmer and may thank the lead. Concrete growth steps (a Go task, pairing, regular check-ins) make Sam light up. Small talk only keeps it pleasant but shallow. Speak normally (in person), still a bit anxious."
+  },
+  "w2_dev": {
+    "type": "chat",
+    "who": "dev",
+    "day": "Wed",
+    "time": "09:10",
+    "kind": "Slack",
+    "area": "people",
+    "title": "Dev, 23:40: “pushed a fix for #482, can someone review?”",
+    "teaser": "Sent last night. CI is red.",
+    "strip": "Wed 09:15 · Dev's desk",
+    "heading": "Dev worked late again",
+    "cta": "Go and talk to Dev",
+    "end": "End conversation",
+    "evidence": [
+      ["#payments · 23:40", "Dev: “pushed a fix for #482, can someone review? should fix the race condition”"],
+      ["CI · PR #482", "3 tests failing · last run 23:52"]
+    ],
+    "setup": "It's the next morning. Dev looks tired. You stop by his desk.",
+    "opening": "Morning. Yeah, I saw CI. I'll fix it, sorry, it was late.",
+    "hidden": "Dev pushed the fix at 23:40 and is exhausted. He is flying to Pune again next Monday for a week and hasn't asked for leave because of the deadline. If the lead already knows about his father (memories), he's more open and may mention the trip if asked how things are. Otherwise the trip only comes out if the lead notices the late-night work and asks about it with care. If the lead focuses only on the red CI, he apologises and promises to fix it \"tonight\"."
+  },
+  "w2_ravi": {
+    "type": "chat",
+    "who": "ravi",
+    "day": "Wed",
+    "time": "11:00",
+    "kind": "Calendar",
+    "area": "delivery",
+    "title": "1:1 · Ravi Mehta (your manager)",
+    "teaser": "Video call · 30 min · weekly",
+    "strip": "Wed 11:00 · Video call",
+    "heading": "First proper 1:1 with Ravi",
+    "cta": "Join the call",
+    "end": "End call",
+    "evidence": [
+      ["Calendar", "Weekly 1:1 · 30 min · Ravi's agenda: “How's it going? What do you need?”"]
+    ],
+    "setup": "Your first proper 1:1 with your manager. Last week he only had time for a quick hello.",
+    "opening": "Hey! Sorry, back-to-back today. So, two weeks in. How's it going?",
+    "hidden": "Ravi wants a crisp picture and to know what the lead needs. He is under CTO pressure about Payments reliability. If asked directly whether anyone else wanted the role or what history he should know about the team, he admits Maya applied. If the lead brings problems with proposals (e.g. Dev's situation handled discreetly, migration risk), he's engaged and supportive. If the lead only says \"all good\", he's mildly suspicious and probes. If the lead shares someone's private personal details without need, he gently flags it."
+  }
+}

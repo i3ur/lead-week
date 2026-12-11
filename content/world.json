@@ -1,0 +1,75 @@
+{
+  "scale": ["Strained", "Guarded", "Neutral", "Warming up", "Trusting"],
+  "cast": ["dev", "sam", "maya", "priya", "nina", "ravi", "ines", "jonas", "aisha"],
+  "companies": {
+    "startup": {
+      "label": "Startup",
+      "blurb": "45 people, Series A, moving fast",
+      "text": "Ledgerly is a 45-person fintech startup in Amsterdam (Series A). Things move fast, process is light, and everyone wears several hats."
+    },
+    "scaleup": {
+      "label": "Scale-up",
+      "blurb": "400 people, Series C, growing fast",
+      "text": "Ledgerly is a 400-person fintech scale-up in Amsterdam (Series C). It is growing fast and processes are being formalised."
+    },
+    "enterprise": {
+      "label": "Enterprise",
+      "blurb": "Payments division of a 9,000-person bank",
+      "text": "Ledgerly is the payments division of a 9,000-person European bank, based in Amsterdam. There is heavy process: change boards, compliance reviews, long-tenured staff."
+    }
+  },
+  "difficulties": {
+    "supportive": {
+      "label": "Supportive",
+      "blurb": "People open up a little faster while you find your feet",
+      "text": "DIFFICULTY: Supportive. Characters stay realistic but are a bit more forgiving, and open up somewhat faster when the lead makes a sincere effort."
+    },
+    "realistic": {
+      "label": "Realistic",
+      "blurb": "People behave the way they would at work",
+      "text": "DIFFICULTY: Realistic. Behave exactly as described."
+    },
+    "tough": {
+      "label": "Tough",
+      "blurb": "Guarded people, sharper pushback, mistakes cost more",
+      "text": "DIFFICULTY: Tough. Characters are more guarded, push back harder, and open up only after sustained, skilful effort. Mistakes cost more trust."
+    }
+  },
+  "areas": {
+    "people": {
+      "label": "People",
+      "skills": {
+        "listening": "Listening",
+        "feedback": "Giving feedback",
+        "expectations": "Setting expectations",
+        "conflict": "Handling conflict",
+        "trust": "Building trust",
+        "hiring": "Hiring judgment"
+      }
+    },
+    "delivery": {
+      "label": "Delivery",
+      "skills": {
+        "stakeholders": "Stakeholder communication",
+        "managing_up": "Managing up",
+        "scope": "Scope and trade-offs"
+      }
+    },
+    "technical": {
+      "label": "Technical judgment",
+      "skills": {
+        "decisions": "Making decisions",
+        "tradeoffs": "Explaining trade-offs",
+        "inclusion": "Including the team"
+      }
+    },
+    "crisis": {
+      "label": "Crisis",
+      "skills": {
+        "command": "Calm command",
+        "incident_comms": "Incident communication",
+        "blameless": "Blameless learning"
+      }
+    }
+  }
+}

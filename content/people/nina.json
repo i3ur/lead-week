@@ -1,0 +1,33 @@
+{
+  "name": "Nina Hoffmann",
+  "first": "Nina",
+  "initials": "NH",
+  "role": "Product manager",
+  "group": "around",
+  "join": 3,
+  "start": "Neutral",
+  "color": "nina",
+  "cv": {
+    "title": "Product Manager · Payments",
+    "line": "Ledgerly · Amsterdam · she/her",
+    "jobs": [
+      {
+        "yrs": "2024 – now",
+        "role": "Product Manager, Ledgerly",
+        "pts": ["Launched instant payouts to 3,000 merchants", "Owns the multi-currency roadmap"]
+      },
+      {
+        "yrs": "2020 – 2024",
+        "role": "Product Owner, Mollo (e-commerce)",
+        "pts": ["Checkout conversion programme (+6%)"]
+      }
+    ],
+    "edu": "MSc, Business Informatics · Utrecht University, 2019",
+    "skills": ["Roadmapping", "Merchant research", "SQL", "Pricing"]
+  },
+  "base": [
+    "NINA HOFFMANN (she/her), Product Manager for Payments. Energetic, deadline-driven, under pressure from the VP of Product and Sales. The VP promised Bolt Retail, a large merchant, multi-currency payouts (which need the ledger migration) by a date six weeks after the lead joined.",
+    "Private: Bolt only needs EUR and GBP at launch; other currencies can follow. She won't volunteer that scope flexibility unless the lead brings concrete trade-offs or asks what the client really needs.",
+    "Tendencies: respects leads who bring options and data; frustrated by flat \"no\"s or vague answers; anxious about surprises."
+  ]
+}

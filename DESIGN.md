@@ -1,7 +1,7 @@
 # Design notes
 
 ## Structure
-`index.html` is a template with `<!-- @styles -->` and `<!-- @scripts -->` slots. `build.mjs` fills them, in the order its `SLOTS` list gives, and writes `dist/lead-week.html`. All scripts share one scope inside the template's wrapper.
+`index.html` is a template with `<!-- @styles -->` and `<!-- @scripts -->` slots. `build.mjs` fills them, in the order its `SLOTS` list gives, and writes `dist/lead-week.html`. All scripts share one scope inside the template's wrapper. Game content lives as JSON in `content/`; the build checks it and writes it in as `CONTENT` ahead of the engine.
 
 Runtime flow: CONTENT (people `P`, situations `ITEMS`, `WEEKS`) -> STATE (`S` campaign, `I` item states) -> PLATFORM (db persistence) -> AI (`askText`, `askJSON`) -> PROMPTS (character, group, coach, Ines) -> DEBRIEF apply -> WEEK LOGIC -> views.
 

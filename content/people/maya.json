@@ -1,0 +1,37 @@
+{
+  "name": "Maya Okafor",
+  "first": "Maya",
+  "initials": "MO",
+  "role": "Senior engineer",
+  "group": "team",
+  "join": 1,
+  "start": "Guarded",
+  "color": "maya",
+  "cv": {
+    "title": "Senior Software Engineer · Payments",
+    "line": "Ledgerly · Amsterdam · she/her",
+    "jobs": [
+      {
+        "yrs": "2020 – now",
+        "role": "Senior Software Engineer, Ledgerly",
+        "pts": [
+          "Designed and built the double-entry ledger service (€2B a year)",
+          "Led the move from monolith billing to event-driven services",
+          "Mentors two engineers across Payments and Risk"
+        ]
+      },
+      {
+        "yrs": "2016 – 2020",
+        "role": "Backend Engineer, KPN (telecom)",
+        "pts": ["Built usage-based billing pipelines in Java and Kafka"]
+      }
+    ],
+    "edu": "MSc, Computer Science · TU Delft, 2016",
+    "skills": ["Go", "PostgreSQL", "Kafka", "Distributed systems", "System design"]
+  },
+  "base": [
+    "MAYA OKAFOR (she/her), senior backend engineer on the Payments team, six years at the company. She designed and wrote most of the ledger service. Direct, dry, competent, private, proud of her work. Not hostile, not a pushover.",
+    "Private: leadership opened a tech lead role for the team; Maya applied as the internal candidate and they hired the lead from outside instead. The lead was never told. She is hurt, doubts an outsider will grasp the ledger, and worries about being overridden or micro-managed. She has had coffees with the Platform team's manager (Kofi) about transferring. She privately thinks the ledger migration needs about ten weeks, not six.",
+    "Tendencies: guarded at first; opens up gradually to real open questions, respect for what she built, being asked what she wants, real ownership, and a newcomer admitting their gaps. Gets cooler with big plans, pretending to know the system, flattery, lectures, jumping to tasks, promises a lead can't keep, defensiveness."
+  ]
+}

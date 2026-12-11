@@ -8,7 +8,7 @@ A single-file HTML leadership simulation, published as a private claude.ai Artif
 ## Where things live
 - Source of truth: the source files in this repo. `index.html` is only a template; `build.mjs` joins it with these into `dist/lead-week.html`, the file that is published and that players' Claude fetches (`SETUP.md`):
   - `styles/`: `tokens.css` (design tokens, light and dark), `app.css`
-  - `content/content.js`: people, situations, companies, difficulties, skills, branches (to move to JSON next)
+  - `content/`: all game content as JSON (world, people, one file per week, coffee, hiring, branches). See `content/README.md`. The build checks it with `tools/content.mjs` and writes it into the page as `CONTENT`; `engine/content.js` reshapes it into the names the engine uses (`P`, `ITEMS`, `WEEKS`, …)
   - `engine/`: state and db (`platform.js`), Claude calls (`ai.js`), prompts, debrief and week logic (`flow.js`), conversation, backup; `engine/views/` one file per screen
 - `dist/lead-week.html` is generated. Never edit it by hand; commit it with its sources.
 - Published as a private claude.ai Artifact (the owner keeps the URL). The repo copy and the artifact must be kept in sync by hand.
@@ -45,7 +45,7 @@ A single-file HTML leadership simulation, published as a private claude.ai Artif
 Week 1 played and liked by the owner. Weeks 2 to 8 are written but not yet played, so expect rough edges there.
 
 ## Ideas not done
-- Content split, remaining stages (stage 1, the build and CSS/JS files, is done): (2) content to JSON, checked by the build; (3) prompts to text templates with `{{slots}}`; (4) hard-coded rules and branches (skill deltas, debrief limits, week 7 Maya threshold, decision fallout) to `rules/` and `content/branches`. Keep item ids unchanged so saved campaigns still load.
+- Content split, remaining stages (stage 1, the build and CSS/JS files, and stage 2, content to JSON checked by the build, are done): (3) prompts to text templates with `{{slots}}`; (4) hard-coded rules and branches (skill deltas, debrief limits, week 7 Maya threshold, decision fallout) to `rules/` and `content/branches`. Keep item ids unchanged so saved campaigns still load. The engine still hard-codes the 8-week season in a few places (`S.week === 8`, the Ines finale prompt) and who joins the team when (`teamIds`); those belong to stage 4.
 - Let the player review old guesses vs truth in one place (a "reads" log) as a skill trend.
 - Difficulty-linked reveal timing for the guess flow (for example Tough: reveal only at season end).
 

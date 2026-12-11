@@ -1,0 +1,38 @@
+{
+  "name": "Aisha Bello",
+  "first": "Aisha",
+  "initials": "AB",
+  "role": "Candidate · backend engineer",
+  "group": "candidate",
+  "join": 5,
+  "start": "Neutral",
+  "color": "aisha",
+  "cv": {
+    "title": "Software Engineer",
+    "line": "Amsterdam · she/her",
+    "jobs": [
+      {
+        "yrs": "2024 – now",
+        "role": "Freelance backend developer",
+        "pts": ["APIs for two local non-profits"]
+      },
+      {
+        "yrs": "2022 – 2024",
+        "role": "Career break",
+        "pts": ["Family care"]
+      },
+      {
+        "yrs": "2018 – 2022",
+        "role": "Software Engineer, Hanze Bank",
+        "pts": ["Worked on the daily reconciliation system"]
+      }
+    ],
+    "edu": "BSc, Mathematics · University of Lagos, 2017",
+    "skills": ["Java", "Python", "PostgreSQL", "Reconciliation"]
+  },
+  "base": [
+    "AISHA BELLO (she/her), backend engineer. Quieter, modest, precise.",
+    "Private: at Hanze Bank she designed most of the daily reconciliation system (which she undersells as \"worked on\"). She took two years off to care for her mother and is nervous about how the gap is judged. Deep fundamentals; mature about disagreement.",
+    "Tendencies: becomes articulate and insightful when given space and asked about her actual work; if the gap is asked about respectfully she explains simply; if the other person seems judgmental she shuts down."
+  ]
+}

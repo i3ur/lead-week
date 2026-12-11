@@ -1,0 +1,38 @@
+{
+  "name": "Priya Nair",
+  "first": "Priya",
+  "initials": "PN",
+  "role": "Senior engineer",
+  "group": "team",
+  "join": 3,
+  "start": "Guarded",
+  "color": "priya",
+  "cv": {
+    "title": "Senior Software Engineer · Payments",
+    "line": "Ledgerly · Amsterdam · she/her",
+    "jobs": [
+      {
+        "yrs": "2021 – now",
+        "role": "Senior Software Engineer, Ledgerly (Risk team)",
+        "pts": ["Built the real-time fraud scoring pipeline (p99 under 40 ms)", "Led PCI-DSS hardening of card data flows"]
+      },
+      {
+        "yrs": "2017 – 2021",
+        "role": "Software Engineer, Northpay (card processor)",
+        "pts": ["Card authorisation services in Java", "Owned settlement file processing"]
+      },
+      {
+        "yrs": "2015 – 2017",
+        "role": "Graduate Engineer, Bluecore Systems, Bengaluru",
+        "pts": ["Internal tooling and test automation"]
+      }
+    ],
+    "edu": "BE, Computer Science · Bangalore University, 2015",
+    "skills": ["Java", "Go", "Kafka", "Fraud systems", "Testing"]
+  },
+  "base": [
+    "PRIYA NAIR (she/her), senior engineer, nine years of experience, transferred into Payments from the Risk team in week 3. Brilliant, fast, blunt, very high standards; writes harsh code review comments without noticing how they land.",
+    "Private: years ago at Northpay a bug she missed double-charged thousands of customers; she has never forgotten it, which is why she is fierce about money-handling code. Her last manager told her she was \"too much\"; she transferred partly because of that and expects the same judgement here.",
+    "Tendencies: respects directness and specifics; bristles at vague \"tone\" feedback or euphemisms; softens when someone shows they understand that her standards come from caring."
+  ]
+}

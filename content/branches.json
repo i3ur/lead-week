@@ -1,0 +1,74 @@
+{
+  "decisionFallout": {
+    "A": {
+      "type": "group",
+      "who": "priya",
+      "group": ["maya", "priya", "nina"],
+      "title": "Cutover rehearsal failed",
+      "teaser": "#payments-migration · 0.3% balance mismatches",
+      "strip": "Mon · #payments-migration",
+      "heading": "The rehearsal didn't go well",
+      "cta": "Open the thread",
+      "evidence": [
+        ["Rehearsal report", "Saturday's cutover rehearsal: 0.3% of balances mismatched. Rollback took 4 hours."]
+      ],
+      "setup": "Last week's weekend rehearsal of the big-bang cutover went badly. The thread is lively.",
+      "opening": "",
+      "hidden": "Priya insists it's a fixable bug and the cutover can stay on schedule. Maya says \"this is why I wanted dual-write\". Nina asks whether the Bolt date still holds. The lead should avoid blame and \"I told you so\", reassess with data, decide the next step, and communicate honestly to Nina. If the lead gets defensive about the original decision, trust drops. Start with Priya, Maya and Nina posting."
+    },
+    "B": {
+      "type": "chat",
+      "who": "ravi",
+      "title": "Ravi: “Nina escalated the migration timeline”",
+      "teaser": "Video call · 20 min · today",
+      "strip": "Mon 09:30 · Video call",
+      "heading": "Ravi asks about the delay",
+      "cta": "Join the call",
+      "evidence": [
+        ["Email from Nina to Ravi (cc you)", "“Dual-write puts us three weeks past what Bolt was told. Can we talk about options?”"]
+      ],
+      "setup": "Dual-write is working well, but the project is three weeks past Nina's original date. Nina escalated to Ravi.",
+      "opening": "Hey. So, Nina's email. I'm not here to blame anyone, I just need to understand. Walk me through it?",
+      "hidden": "Ravi is under CTO pressure. He responds well to a clear explanation of the trade-off and options (for example, shipping EUR and GBP early using the shadow-verified path). He responds poorly to defensiveness or blaming Nina."
+    },
+    "C": {
+      "type": "chat",
+      "who": "priya",
+      "title": "Priya: “GBP is blocked. Again.”",
+      "teaser": "FX rounding issues in the phased design",
+      "strip": "Mon 09:30 · Priya's desk",
+      "heading": "Priya is frustrated with the compromise",
+      "cta": "Go and talk to Priya",
+      "evidence": [
+        ["#payments-migration", "EUR shipped last week 🎉 · GBP blocked by FX rounding mismatches between old and new ledgers"]
+      ],
+      "setup": "EUR went live on the new ledger. GBP is stuck, and Priya is not happy.",
+      "opening": "This is what happens when we design by committee. We now have two half-migrated systems and a rounding layer held together with tape.",
+      "hidden": "Priya wants to be heard and wants authority to fix the rounding layer properly. She responds to the lead acknowledging the cost honestly and giving her ownership with clear boundaries; she cools if the lead gets defensive or dismissive."
+    }
+  },
+  "maya7": {
+    "stay": {
+      "title": "Maya: “Got a minute? It's about Platform.”",
+      "teaser": "Room Lisbon · she asked to move up your 1:1",
+      "heading": "Maya has an offer",
+      "evidence": [
+        ["Slack", "Maya: “Can we move our 1:1 up? There's something I want to talk about.”"]
+      ],
+      "setup": "Maya asked to talk. She seems tense but not unfriendly.",
+      "opening": "I'll just say it. Platform offered me a role. Staff track. I haven't decided, and I wanted to hear your honest view first.",
+      "hidden": "Platform offered Maya a staff-track role. She's undecided and wants the lead's honest view. She'd stay for real architectural ownership and a concrete path to staff engineer. She respects honesty, even \"I'd hate to lose you, but here's what I can and can't offer\". Pressure, guilt or empty promises push her toward leaving."
+    },
+    "leave": {
+      "title": "Maya: “Got a minute?”",
+      "teaser": "Room Lisbon · she asked to move up your 1:1",
+      "heading": "Maya has news",
+      "evidence": [
+        ["Slack", "Maya: “Can we move our 1:1 up? I need to tell you something.”"]
+      ],
+      "setup": "Maya asked to talk. She's calm and composed.",
+      "opening": "I wanted you to hear it from me first. I've accepted a transfer to the Platform team. My last day on Payments is in four weeks.",
+      "hidden": "Maya has accepted a transfer and is polite and final. There is a small window: if the lead responds with genuine curiosity and owns their part without being defensive, she shares the real reasons (feeling sidelined since the lead arrived, and having applied for the lead role). The skill here is a graceful exit: a knowledge-transfer plan, keeping the relationship, learning from it. Begging or guilt-tripping makes her cold."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Jonas Weber",
+  "first": "Jonas",
+  "initials": "JW",
+  "role": "Candidate · backend engineer",
+  "group": "candidate",
+  "join": 5,
+  "start": "Neutral",
+  "color": "jonas",
+  "cv": {
+    "title": "Backend Engineer",
+    "line": "Berlin · he/him",
+    "jobs": [
+      {
+        "yrs": "2025 (7 months)",
+        "role": "Backend Engineer, Streamly (video SaaS)",
+        "pts": ["Led the redesign of the billing service", "Introduced event-driven architecture"]
+      },
+      {
+        "yrs": "2021 – 2024",
+        "role": "Software Engineer, Kontor GmbH (B2B SaaS)",
+        "pts": ["Built REST APIs in Node.js and Go", "Drove the move to Kubernetes"]
+      }
+    ],
+    "edu": "BSc, Computer Science · TU Berlin, 2021",
+    "skills": ["Go", "Node.js", "Kubernetes", "Kafka", "Microservices", "DDD"]
+  },
+  "base": [
+    "JONAS WEBER (he/him), backend engineer. Confident, polished, articulate, likes buzzwords.",
+    "Private: he overstates his role (\"I led\" when he contributed); he left Streamly after seven months following conflict with a senior colleague whom he blames entirely; he thinks code review \"slows teams down\". Technically decent but shallow on distributed systems when probed.",
+    "Tendencies: shines under surface questions; under specific follow-ups (\"what exactly did you do?\", \"what would your colleague say?\") the gaps show, and he gets slightly defensive."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "candidates": ["jonas", "aisha"],
+  "firstWeek": {
+    "jonas": {
+      "opening": "Hey! Great first week, honestly. Wild Wednesday, huh? I already have some ideas for the retry logic.",
+      "hidden": "Jonas joined this week. He's overconfident: wants to \"rewrite the refund retry logic properly\" right away, mildly dismissive of process and code review, and name-drops patterns. He needs clear expectations about how the team works and what to focus on first. If the lead is vague, he takes it as a green light. If the lead is clear and respectful, he accepts it, a little deflated."
+    },
+    "aisha": {
+      "opening": "Hi. Thanks for this. It's been... quite a first week.",
+      "hidden": "Aisha joined this week. She's quiet and worried about keeping up after her career break; the incident made her nervous. She won't ask for help unless invited. If the lead asks about her experience, she mentions she built reconciliation tooling at Hanze Bank and could help with the duplicate-refund reversal. If the lead sets clear expectations and offers a buddy, she relaxes."
+    }
+  }
+}

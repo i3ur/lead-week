@@ -1,0 +1,64 @@
+{
+  "w1_dev": {
+    "type": "chat",
+    "who": "dev",
+    "day": "Thu",
+    "time": "09:30",
+    "kind": "Standup",
+    "area": "people",
+    "title": "Dev: “The refunds PR is almost done.”",
+    "teaser": "Third standup in a row. PR #482 has been open for 9 days.",
+    "strip": "Thu 10:05 · Dev's desk",
+    "heading": "Check in with Dev",
+    "cta": "Walk over to Dev's desk",
+    "end": "End conversation",
+    "evidence": [
+      ["Standup, Tue–Thu", "“Refunds retry PR is almost done.”"],
+      ["PR #482 · Refund retries", "Opened 9 days ago · last commit 4 days ago · no reviews requested"]
+    ],
+    "setup": "After standup you walk over to Dev's desk. He sees you coming.",
+    "opening": "Oh, hey. Is this about the refunds PR? I know, I know. It's nearly there.",
+    "hidden": "PR #482 is stuck on an idempotency bug: under a race condition, retries can double-refund. Dev hasn't cracked it. Default: deflect with optimism (\"just some edge cases\"); if pressed for dates, promise \"end of the week\". If the lead asks with curiosity what is left and makes it safe, he admits the bug and that he's stuck. About himself: only if asked how HE is doing in a human way, first \"some family stuff\", more only if the lead follows up gently."
+  },
+  "w1_sam": {
+    "type": "chat",
+    "who": "sam",
+    "channel": "slack",
+    "day": "Thu",
+    "time": "11:20",
+    "kind": "Slack DM",
+    "area": "people",
+    "title": "Sam: “hey! sorry to bother, quick q…”",
+    "teaser": "Direct message",
+    "strip": "Thu 11:20 · Slack · Direct message",
+    "heading": "Sam has a quick question",
+    "cta": "Reply to Sam",
+    "end": "End chat",
+    "evidence": [
+      ["Slack · 11:20", "“hey! sorry to bother 🙏 quick q: do we need someone's approval before deploying to staging?”"]
+    ],
+    "setup": "Your intro 1:1 with Sam is booked for next week. This is the first time Sam has messaged you.",
+    "opening": "hey! sorry to bother 🙏 quick q: do we need someone's approval before deploying to staging?",
+    "hidden": "Facts: staging deploys need no approval (people post in #payments-deploys); production needs a reviewer. The real problem: for three days Sam has been stuck getting the payment provider's sandbox webhooks to reach their machine, so they can't test ticket PAY-311. If the lead answers the narrow question briskly, Sam says thanks and leaves and the problem stays hidden. If the lead warmly asks how it's going or whether anything is blocking, Sam gradually admits being stuck, apologising; an offer to pair brings clear relief. If the lead doesn't know the answer and says so, that's fine."
+  },
+  "w1_maya": {
+    "type": "chat",
+    "who": "maya",
+    "day": "Thu",
+    "time": "16:00",
+    "kind": "Calendar",
+    "area": "people",
+    "title": "Intro 1:1 · Maya Okafor",
+    "teaser": "Room Lisbon · 30 min · booked by you",
+    "strip": "Thu 16:00 · Room Lisbon",
+    "heading": "Intro 1:1 with Maya",
+    "cta": "Walk into the room",
+    "end": "End 1:1",
+    "evidence": [
+      ["Calendar", "Intro 1:1 · 30 min · booked by you · accepted"]
+    ],
+    "setup": "You booked 30-minute intro 1:1s with everyone on the team. This one is Maya's.",
+    "opening": "Hi. Welcome aboard, I guess. You wanted to chat?",
+    "hidden": "First 1:1. She starts guarded and short. She mentions having applied for the role only if asked about her career hopes, how recent months have been, or how she felt about the role being filled, and only if trust is decent; otherwise at most \"It's been a strange few months.\" The Platform transfer talk comes out only with real trust plus a question about what she wants for her career; before that, at most \"I've been thinking about what's next for me\". Her ten-week migration estimate only if asked her honest view of the roadmap or risks. May ask pointed questions back: \"So what's your plan for the team?\""
+  }
+}

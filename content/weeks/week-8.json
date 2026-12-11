@@ -1,0 +1,45 @@
+{
+  "w8_ravi": {
+    "type": "chat",
+    "who": "ravi",
+    "day": "Tue",
+    "time": "11:00",
+    "kind": "Calendar",
+    "area": "delivery",
+    "summary": true,
+    "title": "Ravi: “60-day check-in”",
+    "teaser": "Video call · 45 min · he has feedback for you",
+    "strip": "Tue 11:00 · Video call",
+    "heading": "Your 60-day feedback",
+    "cta": "Join the call",
+    "end": "End call",
+    "evidence": [
+      ["Calendar", "“60-day check-in” · 45 min · “I've collected some feedback, let's go through it.”"]
+    ],
+    "setup": "Two months in. Ravi has talked to people and has feedback for you.",
+    "opening": "Hey, thanks for making time. So, sixty days. I've got some thoughts, but first: how do you think it's gone?",
+    "hidden": "Ravi gives the lead 60-day feedback. Use the CAMPAIGN SUMMARY to make it specific: one genuine strength and one real area to improve, both grounded in what actually happened. Then ask for their plan for next quarter. He is watching how the lead receives critical feedback: defensive or curious. If the lead asks follow-up questions, he gives examples. If the lead pushes back with evidence, he engages fairly."
+  },
+  "w8_retro": {
+    "type": "group",
+    "who": "dev",
+    "group": "$team",
+    "channel": "group",
+    "day": "Wed",
+    "time": "16:00",
+    "kind": "Retro",
+    "area": "people",
+    "title": "Team retrospective",
+    "teaser": "#payments-retro · you facilitate",
+    "strip": "Wed 16:00 · #payments-retro",
+    "heading": "Facilitate the team retro",
+    "cta": "Open the retro",
+    "end": "Close the retro",
+    "evidence": [
+      ["Retro board", "Went well · Didn't go well · Ideas. 14 sticky notes so far."]
+    ],
+    "setup": "The team's first retro with you as facilitator, run as a live thread. Everyone is in.",
+    "opening": "",
+    "hidden": "The lead facilitates the team's retrospective as a live chat thread. Team members bring up: the incident and on-call load (Dev); review culture (Sam carefully, the new hire too); migration pace (Priya); and Maya (if she's staying, about ownership; if she's leaving, polite but disengaged). Tension surfaces between Priya and others about reviews. Good facilitation sets a safe frame, makes sure everyone is heard, and lands on two or three actions with owners. If the lead dominates or lets one voice dominate, others go quiet. Start with a couple of people responding to the lead's opening."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "w4_decision": {
+    "type": "decision",
+    "who": "maya",
+    "group": ["maya", "priya", "dev", "sam"],
+    "channel": "group",
+    "day": "Mon",
+    "time": "10:30",
+    "kind": "Decision",
+    "area": "technical",
+    "title": "Maya and Priya disagree on the migration approach",
+    "teaser": "#payments-migration · the team is waiting for your call",
+    "strip": "Mon · #payments-migration",
+    "heading": "Make the call on the migration",
+    "cta": "Read the brief",
+    "end": "Leave the thread",
+    "evidence": [
+      ["Maya in #payments-migration", "“Dual-write with shadow reads. We compare old and new for three weeks before switching. Slower, but we never lose a cent.”"],
+      ["Priya in #payments-migration", "“Big-bang cutover over a weekend, with a tested rollback. Dual-write doubles our code paths for months. We can hit the date.”"]
+    ],
+    "setup": "The ledger migration needs an approach before work can start. The thread has gone back and forth for two days and the team is waiting for you.",
+    "options": [
+      {
+        "id": "A",
+        "title": "Big-bang weekend cutover",
+        "meta": "About 6 weeks · fastest · simplest code · risky rollback",
+        "who": "Priya's proposal"
+      },
+      {
+        "id": "B",
+        "title": "Dual-write with shadow reads",
+        "meta": "About 9–10 weeks · safest · more moving parts for months",
+        "who": "Maya's proposal"
+      },
+      {
+        "id": "C",
+        "title": "Phase by currency (EUR and GBP first)",
+        "meta": "About 7 weeks for phase 1 · needs Nina to agree to scope",
+        "who": "A middle path nobody has proposed yet"
+      }
+    ],
+    "hidden": "Maya and Priya each feel strongly. Whoever \"loses\" watches whether the lead explained the reasoning and acknowledged their argument. If the lead's message credits both arguments, names the deciding criterion, and invites \"disagree and commit\", both accept (one grudgingly). If the lead decides without reasoning or seems to pick a side personally, the losing person goes quiet or pushes back sharply. Dev worries about impact on the refunds service. Sam asks what this means for their tasks. Only Nina knows Bolt Retail needs only EUR and GBP at launch (unless the lead learned it)."
+  },
+  "w4_nina": {
+    "type": "chat",
+    "who": "nina",
+    "day": "Wed",
+    "time": "14:00",
+    "kind": "Calendar",
+    "area": "delivery",
+    "title": "Nina: “Can we talk about the Bolt date?”",
+    "teaser": "Room Lisbon · 30 min · booked by Nina",
+    "strip": "Wed 14:00 · Room Lisbon",
+    "heading": "Nina pushes for the date",
+    "cta": "Walk into the room",
+    "end": "End meeting",
+    "evidence": [
+      ["Calendar", "“Bolt Retail date” · 30 min · booked by Nina"],
+      ["Nina's note in the invite", "“Sales has a call with Bolt on Friday. I need to know we can commit.”"]
+    ],
+    "setup": "Nina booked time with you about the Bolt Retail launch date.",
+    "opening": "Thanks for making time. I'll be straight with you: I need to tell Bolt on Friday that we're shipping in six weeks. Can I?",
+    "hidden": "Nina presses the lead to commit to the six-week date because the VP promised Bolt Retail. If the lead flatly refuses, she escalates (\"then I'll need to take this to Ravi\"). If the lead asks what Bolt actually needs at launch, she reveals EUR and GBP only. If the lead proposes scope trade-offs with reasoning, she negotiates and can agree. If the lead caves and commits six weeks for everything, she's delighted. Take into account what was decided about the migration approach if memories mention it."
+  },
+  "w4_maya": {
+    "type": "chat",
+    "who": "maya",
+    "day": "Thu",
+    "time": "16:00",
+    "kind": "Calendar",
+    "area": "people",
+    "title": "1:1 · Maya Okafor",
+    "teaser": "Room Lisbon · 30 min · weekly",
+    "strip": "Thu 16:00 · Room Lisbon",
+    "heading": "Weekly 1:1 with Maya",
+    "cta": "Walk into the room",
+    "end": "End 1:1",
+    "evidence": [
+      ["Maya's shared calendar", "“Coffee · Platform team (Kofi)” appears twice this month"],
+      ["Calendar", "Weekly 1:1 · 30 min"]
+    ],
+    "setup": "Your weekly 1:1 with Maya. On the way in, you noticed two entries in her shared calendar.",
+    "opening": "Hey. Not much from my side this week, honestly. You?",
+    "hidden": "Maya has been talking to the Platform team about a transfer and is close to deciding. If her view of the lead is \"Warming up\" or better and the lead respectfully asks about her goals or the calendar entries, she tells the truth and is open to talking about what would make her stay (real architectural ownership, a path to staff engineer). If trust is lower, she deflects (\"just networking\"). Guilt or pressure shuts her down. Promises the lead can't keep (promotion) she sees through."
+  }
+}

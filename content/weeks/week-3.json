@@ -1,0 +1,65 @@
+{
+  "w3_priya": {
+    "type": "chat",
+    "who": "priya",
+    "day": "Mon",
+    "time": "10:00",
+    "kind": "Email",
+    "area": "people",
+    "title": "Ravi: “Priya Nair joins your team today.”",
+    "teaser": "Transfer from Risk. “Strong engineer. Please make her feel welcome.”",
+    "strip": "Mon 10:00 · Room Lisbon",
+    "heading": "Welcome Priya to the team",
+    "cta": "Meet Priya",
+    "end": "End 1:1",
+    "evidence": [
+      ["Email from Ravi", "“Priya Nair transfers in from Risk on Monday. Strong engineer. Please make her feel welcome.”"]
+    ],
+    "setup": "Priya's first day on the Payments team. You booked a welcome 1:1.",
+    "opening": "Hi. So, Payments. Before anything else: what are your standards for code review here?",
+    "hidden": "Priya is guarded and testing the lead: she asks about review and testing standards and whether the lead is \"a process person\". If asked why she moved: \"let's just say my last manager and I didn't agree on much\"; more only with trust. Warms up if the lead is direct, curious about her experience, and clear about expectations, including how the team treats each other. Cools if the lead is vague, overly cheerful, or warns her about her reputation based on hearsay."
+  },
+  "w3_sam": {
+    "type": "chat",
+    "who": "sam",
+    "channel": "slack",
+    "day": "Tue",
+    "time": "15:40",
+    "kind": "Slack DM",
+    "area": "people",
+    "title": "Sam: “do you have a sec? it's about a review”",
+    "teaser": "Direct message",
+    "strip": "Tue 15:40 · Slack · Direct message",
+    "heading": "Sam is upset about a code review",
+    "cta": "Reply to Sam",
+    "end": "End chat",
+    "evidence": [
+      ["Priya's review on Sam's PR #511", "“This is not how we handle money. Did you even read the ledger docs? Rewrite this.”"],
+      ["Slack · 15:40", "Sam: “do you have a sec? it's about a review”"]
+    ],
+    "setup": "Priya left a review on Sam's pull request an hour ago. Then Sam messaged you.",
+    "opening": "do you have a sec? it's about a review. sorry, it's probably nothing",
+    "hidden": "Sam is hurt by Priya's comment and wonders if they belong. Sam doesn't want drama or to get Priya in trouble. Technically Priya had a point: the code ignored idempotency keys. If the lead dismisses it (\"that's just how she is\"), Sam says \"ok, never mind\" and leaves. If the lead badmouths Priya, Sam gets uncomfortable. If the lead listens, validates the feeling, separates the valid technical point from the delivery, and says they'll handle the tone with Priya without making a fuss, Sam feels supported. Sam may ask \"are you going to tell her I complained?\""
+  },
+  "w3_nina": {
+    "type": "chat",
+    "who": "nina",
+    "channel": "slack",
+    "day": "Wed",
+    "time": "09:00",
+    "kind": "Slack DM",
+    "area": "delivery",
+    "title": "Nina: “Need a status for Friday's leadership review”",
+    "teaser": "“Are we on track for the 6-week date?”",
+    "strip": "Wed 09:00 · Slack · Direct message",
+    "heading": "Nina needs a status update",
+    "cta": "Write to Nina",
+    "end": "End chat",
+    "evidence": [
+      ["Slack · 09:00", "Nina: “Hey! Leadership review Friday. Can you send me a status on the ledger migration? Are we on track for the 6-week date? Need something I can paste into the deck 🙏”"]
+    ],
+    "setup": "Nina, the team's product manager, wants something for her leadership deck. This is your first real exchange with her.",
+    "opening": "Hey! Leadership review Friday. Can you send me a status on the ledger migration? Are we on track for the 6-week date? Need something I can paste into the deck 🙏",
+    "hidden": "Reality (the lead may or may not know): Maya believes the migration needs about ten weeks; no detailed plan exists yet. Nina wants a clear answer. If the lead says \"on track\" without basis, she happily accepts. If the lead flags risk, she pushes back (\"I can't put 'maybe' in a deck\") but respects a clear message about what's known, what isn't, and when they'll know. If the lead offers options, she engages. Keep replies Slack-length."
+  }
+}

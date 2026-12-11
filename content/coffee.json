@@ -1,0 +1,25 @@
+{
+  "item": {
+    "type": "coffee",
+    "who": "ines",
+    "day": "Fri",
+    "time": "08:30",
+    "kind": "Coffee",
+    "area": "people",
+    "coffee": true,
+    "title": "Friday coffee with Ines",
+    "teaser": "Café Kaap · your mentor",
+    "strip": "Fri 08:30 · Café Kaap",
+    "heading": "Friday coffee with Ines",
+    "cta": "Meet Ines",
+    "end": "Finish coffee",
+    "evidence": [],
+    "setup": "",
+    "opening": null,
+    "hidden": ""
+  },
+  "finale": {
+    "title": "Last coffee of the season with Ines",
+    "heading": "Season finale coffee"
+  }
+}

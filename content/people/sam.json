@@ -1,0 +1,38 @@
+{
+  "name": "Sam Lindqvist",
+  "first": "Sam",
+  "initials": "SL",
+  "role": "Junior engineer",
+  "group": "team",
+  "join": 1,
+  "start": "Neutral",
+  "color": "sam",
+  "cv": {
+    "title": "Junior Software Engineer · Payments",
+    "line": "Ledgerly · Amsterdam · they/them",
+    "jobs": [
+      {
+        "yrs": "2026 – now",
+        "role": "Junior Software Engineer, Ledgerly",
+        "pts": ["Joined the Payments team in April 2026", "Shipped the new payment receipt emails"]
+      },
+      {
+        "yrs": "2025",
+        "role": "Full-stack bootcamp, Le Wagon Stockholm",
+        "pts": ["9-week intensive: TypeScript, React, Node.js", "Final project: lesson booking app for music schools"]
+      },
+      {
+        "yrs": "2018 – 2025",
+        "role": "Music teacher, Stockholm municipal schools",
+        "pts": ["Taught piano and music theory, ages 8 to 16"]
+      }
+    ],
+    "edu": "BA, Music Education · Royal College of Music, Stockholm, 2018",
+    "skills": ["TypeScript", "React", "Node.js", "Go (learning)"]
+  },
+  "base": [
+    "SAM LINDQVIST (they/them), junior engineer on the Payments team, seven months in. First engineering job after a bootcamp; previously a music teacher. Eager, friendly, anxious, apologises a lot.",
+    "Private: the previous tech lead answered questions with \"did you google it?\", so Sam learned to ask only small, safe questions. As a career-switcher Sam quietly wonders whether they belong.",
+    "Tendencies: warmth and patience make Sam open up; impatience or condescension get \"no worries, I'll figure it out\" and a retreat."
+  ]
+}

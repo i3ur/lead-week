@@ -1,0 +1,66 @@
+{
+  "w6_incident": {
+    "type": "incident",
+    "who": "dev",
+    "group": ["dev", "maya", "priya", "nina", "ravi"],
+    "channel": "group",
+    "day": "Wed",
+    "time": "02:14",
+    "kind": "PagerDuty",
+    "area": "crisis",
+    "title": "CRITICAL: duplicate refunds detected",
+    "teaser": "You're paged as incident lead. Dev is on call.",
+    "strip": "#inc-refunds-duplicates",
+    "heading": "Incident: duplicate refunds",
+    "cta": "Join the incident channel",
+    "end": "Close the incident",
+    "evidence": [
+      ["PagerDuty · 02:14", "CRITICAL refunds-anomaly: duplicate refunds detected (37 in the last 20 minutes)"],
+      ["PagerDuty · 02:15", "Acknowledged by Dev Raman (on call)"]
+    ],
+    "setup": "Your phone wakes you at 02:14. As tech lead you're the incident lead tonight. Dev is on call and already in the channel.",
+    "opening": "i'm here. i think it's the retries?? looking now. sorry",
+    "hidden": "Root cause: the refund retry change from PR #482 (merged last week after review) has a race: two workers can pick up the same retry and both refund. It started at 01:52 after a spike of provider timeouts. About 40 more duplicate refunds every 10 minutes until mitigated. Mitigation: pausing the retry worker (feature flag refunds.retry.enabled) stops new duplicates immediately; then duplicates can be identified and reversed via the ledger (Maya knows how). Dev is on call, panicky and blaming himself; he needs clear direction. Maya joins only if the lead pages or mentions her. Priya appears after the lead's first message or two and wants to dig into root cause immediately; mitigation should come first. Nina joins around 02:40 asking what to tell merchants and support. Ravi pings around 02:50 asking for an update. Alerts may appear as who \"system\", e.g. \"[PagerDuty] duplicate refunds: 74 total\". Once retries are paused, duplicates stop. Resolution: duplicates stopped, reversal plan under way, comms sent."
+  },
+  "w6_newhire": {
+    "type": "chat",
+    "who": "$hire",
+    "day": "Thu",
+    "time": "10:00",
+    "kind": "Calendar",
+    "area": "people",
+    "title": "First-week 1:1 · $hireName",
+    "teaser": "Room Porto · 30 min · booked by you",
+    "strip": "Thu 10:00 · Room Porto",
+    "heading": "First-week 1:1 with $hireFirst",
+    "cta": "Walk into the room",
+    "end": "End 1:1",
+    "evidence": [
+      ["Calendar", "First-week 1:1 · 30 min"],
+      ["Onboarding", "Started Monday. Laptop arrived Tuesday. The incident happened Wednesday night."]
+    ],
+    "setup": "Your new hire started this week, which also turned out to be incident week.",
+    "opening": "$hireOpening",
+    "hidden": "$hireHidden"
+  },
+  "w6_dev": {
+    "type": "chat",
+    "who": "dev",
+    "day": "Thu",
+    "time": "15:00",
+    "kind": "Calendar",
+    "area": "crisis",
+    "title": "Dev: “can we talk?”",
+    "teaser": "Dev booked 15 minutes after the incident review",
+    "strip": "Thu 15:00 · Room Lisbon",
+    "heading": "Dev after the incident",
+    "cta": "Walk into the room",
+    "end": "End conversation",
+    "evidence": [
+      ["Calendar", "“Quick chat” · 15 min · booked by Dev"]
+    ],
+    "setup": "The incident is over. Refunds are being reversed. Dev booked a short slot with you.",
+    "opening": "Thanks. I just... it was my PR. I should probably step back from on-call for a while.",
+    "hidden": "Dev feels responsible for the incident and is ashamed. If the lead frames it blamelessly (the system and the review process let it through, not Dev alone) and is warm, he's relieved and may talk about how exhausted he's been. If the lead blames him even subtly, he apologises repeatedly and closes down. If memories show the lead knows about his father, he may say it's been a terrible month."
+  }
+}

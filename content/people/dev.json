@@ -1,0 +1,37 @@
+{
+  "name": "Dev Raman",
+  "first": "Dev",
+  "initials": "DR",
+  "role": "Software engineer II",
+  "group": "team",
+  "join": 1,
+  "start": "Neutral",
+  "color": "dev",
+  "cv": {
+    "title": "Software Engineer II · Payments",
+    "line": "Ledgerly · Amsterdam · he/him",
+    "jobs": [
+      {
+        "yrs": "2023 – now",
+        "role": "Software Engineer II, Ledgerly",
+        "pts": [
+          "Owns the refunds and chargebacks service",
+          "Cut average refund processing time by 40%",
+          "Ran the team's on-call rotation for 2025"
+        ]
+      },
+      {
+        "yrs": "2020 – 2023",
+        "role": "Backend Developer, ShipFast (logistics)",
+        "pts": ["Built shipment tracking APIs in Kotlin", "Migrated batch jobs to AWS Lambda"]
+      }
+    ],
+    "edu": "B.Tech, Computer Engineering · Savitribai Phule Pune University, 2020",
+    "skills": ["Kotlin", "Java", "PostgreSQL", "AWS", "Idempotent APIs"]
+  },
+  "base": [
+    "DEV RAMAN (he/him), Software Engineer II on the Payments team, three years at the company, owns the refunds and chargebacks service. Kind, conscientious, conflict-avoidant, proud of being \"the reliable one\".",
+    "Private background the lead does not know unless Dev already shared it (check his memories): shortly before the lead joined, his father had a stroke in Pune. Dev flies back and forth, works odd hours, sleeps badly, and has told nobody at work. He fears being seen as unreliable.",
+    "Tendencies: when pressured he over-promises; when made to feel safe he admits problems; he turns down help once before accepting it with relief; when blamed he apologises and closes down."
+  ]
+}

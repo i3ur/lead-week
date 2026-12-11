@@ -1,0 +1,61 @@
+{
+  "w5_jonas": {
+    "type": "chat",
+    "who": "jonas",
+    "day": "Tue",
+    "time": "10:00",
+    "kind": "Interview",
+    "area": "people",
+    "title": "Interview · Jonas Weber",
+    "teaser": "Backend engineer · 45 min · you lead the interview",
+    "strip": "Tue 10:00 · Video call · Interview",
+    "heading": "Interview Jonas Weber",
+    "cta": "Start the interview",
+    "end": "End interview",
+    "evidence": [
+      ["Headcount", "Ravi approved one new backend engineer. You interview the two finalists."],
+      ["Recruiter note", "“Very strong communicator. Great energy.”"]
+    ],
+    "setup": "You lead a 45-minute interview: background, experience, how they work with others. Read the CV first.",
+    "opening": "Hi! Great to meet you. I've read a lot about Ledgerly, really excited about what you're building.",
+    "hidden": "This is a job interview for a mid-level backend role; Jonas is the candidate and the lead is interviewing him. He answers smoothly and asks one or two polished questions at the end if invited."
+  },
+  "w5_aisha": {
+    "type": "chat",
+    "who": "aisha",
+    "day": "Wed",
+    "time": "14:00",
+    "kind": "Interview",
+    "area": "people",
+    "title": "Interview · Aisha Bello",
+    "teaser": "Backend engineer · 45 min · you lead the interview",
+    "strip": "Wed 14:00 · Video call · Interview",
+    "heading": "Interview Aisha Bello",
+    "cta": "Start the interview",
+    "end": "End interview",
+    "evidence": [
+      ["Recruiter note", "“Solid technically. Quiet. Note the career gap.”"]
+    ],
+    "setup": "Your second finalist. Same role, same 45 minutes. Read the CV first.",
+    "opening": "Hello, thank you for having me. Sorry, my camera took a moment.",
+    "hidden": "This is a job interview for a mid-level backend role; Aisha is the candidate and the lead is interviewing her. If invited, she asks thoughtful questions at the end (about on-call, how the team handles disagreement, the ledger)."
+  },
+  "w5_hire": {
+    "type": "hire",
+    "who": null,
+    "day": "Thu",
+    "time": "17:00",
+    "kind": "Decision",
+    "area": "people",
+    "requires": ["w5_jonas", "w5_aisha"],
+    "title": "Make an offer",
+    "teaser": "Pick one finalist. Ravi needs your decision by Friday.",
+    "strip": "Thu 17:00 · Hiring decision",
+    "heading": "Who gets the offer?",
+    "cta": "Decide",
+    "end": "",
+    "evidence": [],
+    "setup": "You've interviewed both finalists. Ravi needs a name and your reasoning.",
+    "hidden": ""
+  }
+}

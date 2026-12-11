@@ -1,0 +1,60 @@
+{
+  "w7_fallout": {
+    "type": "$decisionType",
+    "who": "$decisionWho",
+    "day": "Mon",
+    "time": "09:30",
+    "kind": "Consequence",
+    "area": "technical",
+    "title": "$fTitle",
+    "teaser": "$fTeaser",
+    "strip": "$fStrip",
+    "heading": "$fHeading",
+    "cta": "$fCta",
+    "end": "End conversation",
+    "evidence": "$fEvidence",
+    "setup": "$fSetup",
+    "opening": "$fOpening",
+    "hidden": "$fHidden"
+  },
+  "w7_maya": {
+    "type": "chat",
+    "who": "maya",
+    "day": "Tue",
+    "time": "16:00",
+    "kind": "Calendar",
+    "area": "people",
+    "title": "$mTitle",
+    "teaser": "$mTeaser",
+    "strip": "Tue 16:00 · Room Lisbon",
+    "heading": "$mHeading",
+    "cta": "Walk into the room",
+    "end": "End 1:1",
+    "evidence": "$mEvidence",
+    "setup": "$mSetup",
+    "opening": "$mOpening",
+    "hidden": "$mHidden"
+  },
+  "w7_priya": {
+    "type": "chat",
+    "who": "priya",
+    "day": "Thu",
+    "time": "11:00",
+    "kind": "Calendar",
+    "area": "people",
+    "title": "1:1 · Priya Nair: her review comments",
+    "teaser": "You booked this one. It's feedback time.",
+    "strip": "Thu 11:00 · Room Porto",
+    "heading": "Give Priya feedback",
+    "cta": "Walk into the room",
+    "end": "End 1:1",
+    "evidence": [
+      ["Review on $hireFirst's PR", "Priya: “Did you test this at all?”"],
+      ["Review on Dev's PR", "Priya: “No.” (the entire review)"],
+      ["Retro notes", "Two people mentioned “review culture” anonymously"]
+    ],
+    "setup": "Priya's reviews keep landing badly. You booked a 1:1 to give her feedback.",
+    "opening": "You booked this one. What's up?",
+    "hidden": "The lead is giving Priya feedback about her review comments. Vague feedback (\"be nicer\", \"tone\") makes her bristle and demand specifics. Specific feedback (situation, behaviour, impact) that also values her standards gets through: she may be briefly defensive, then, if the lead is curious, shares why she cares (the double-charge bug years ago). She may ask \"who complained?\"; protecting Sam matters. If the lead is too soft, she won't realise it matters."
+  }
+}
