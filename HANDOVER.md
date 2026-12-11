@@ -17,7 +17,7 @@ A single-file HTML leadership simulation, published as a private claude.ai Artif
 4. Do not put user data in the repo. Campaign saves live in the artifact db, per user.
 
 ## How to test (and the limits)
-- Outside claude.ai the page loads but `sample` and `db` are `null`: UI can be checked (Playwright works), characters cannot reply and nothing saves.
+- Claude only: if `window.claude.use` is missing after about 2 seconds, `boot()` shows a gate screen (`renderGate`, `U.gate`) and nothing else. To check the UI outside claude.ai (Playwright), inject a stub before the page loads, for example `window.claude = {use: () => Promise.resolve(null)}` with `addInitScript`; `sample` and `db` are then `null`, so characters cannot reply and nothing saves.
 - Real behaviour (character replies, debriefs, saves, the coffee) can only be checked by the owner on claude.ai while signed in. Say plainly what you could not run.
 - Errors from the coach surface with their code, for example `[invalid_json]`, via `debriefErr`. Ask the owner for that text first when something fails.
 

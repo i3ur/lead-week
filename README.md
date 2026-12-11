@@ -17,7 +17,7 @@ Lead Week runs on [claude.ai](https://claude.ai), where Claude plays every chara
 3. Open the artifact and allow the access it asks for. That permission is how the characters, the coach and Ines talk to you, and how your progress is saved.
 4. Pick a difficulty and a company, then press **Start your Thursday**.
 
-Opened anywhere else, you can click through the interface, but the characters can't answer and nothing saves.
+Lead Week only runs as a Claude artifact. Opened as a plain web page, it shows a note pointing you to claude.ai instead of the game.
 
 Your copy is separate from everyone else's. To update it, repeat steps 1 and 2 with the newer file. Download a backup from Settings first.
 
@@ -69,7 +69,7 @@ Replay any scene from a different moment, or generate **practice drills**, fresh
 
 ## Under the hood
 
-Lead Week is a single self-contained `index.html` with no build step and no dependencies. It runs as a [claude.ai](https://claude.ai) Artifact. Claude plays every character, the coach and the mentor, and progress is stored per user. Opened anywhere else, you can click through the interface, but the characters can't answer and nothing saves.
+Lead Week is a single self-contained `index.html` with no build step and no dependencies. It runs as a [claude.ai](https://claude.ai) Artifact. Claude plays every character, the coach and the mentor, and progress is stored per user. Outside a claude.ai artifact the page shows only a note pointing to claude.ai.
 
 Developer notes: [DESIGN.md](DESIGN.md) · [MANIFEST.md](MANIFEST.md) · [HANDOVER.md](HANDOVER.md)
 

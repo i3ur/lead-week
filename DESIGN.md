@@ -9,4 +9,5 @@ CONTENT (people `P`, situations `ITEMS`, `WEEKS`) -> STATE (`S` campaign, `I` it
 - Debrief "What X didn't say" is hidden until that week's Friday coffee. The player saves a private guess; Ines compares guesses with the truth. In practice drills it is revealed right after the guess.
 - Data read from the db comes back read-only. Always deep-copy on load (`JSON.parse(JSON.stringify(...))`), or later writes throw `Cannot assign to read only property`.
 - The coach must return one JSON object; the prompt asks for under 700 words to avoid truncation (`invalid_json`). Errors are shown with their code via `debriefErr`.
+- Claude only: outside a claude.ai artifact (no `window.claude.use`), the page shows a gate screen instead of the app.
 - Every `sample` call is memoryless: the full persona, situation and transcript are sent each time.

@@ -641,8 +641,15 @@ function persist(key, get){
 const saveCampaign = () => persist("campaign", () => S);
 const saveItem = id => { const cid = S.cid; persist("i_" + cid + "_" + id, () => S.cid === cid && I[id] ? Object.assign({cid, id}, I[id]) : undefined); };
 
+// Lead Week only runs inside a claude.ai artifact. Anywhere else, show a gate instead of the app.
+const hasClaude = () => !!(window.claude && typeof window.claude.use === "function");
+async function claudeReady(){
+  for (let i = 0; i < 20 && !hasClaude(); i++) await new Promise(r => setTimeout(r, 100));
+  return hasClaude();
+}
 async function boot(){
   render();
+  if (!(await claudeReady())){ U.gate = true; U.loading = false; render(); return; }
   const [sm, db, us] = await Promise.all([use("sample"), use("db"), use("user")]);
   SAMPLE = sm;
   if (db && us){
@@ -1110,6 +1117,7 @@ function wireCommon(){
 
 /* ================= RENDER ================= */
 function render(){
+  if (U.gate){ renderGate(); return; }
   if (U.loading){ app.innerHTML = `${topBar("")}<main class="scroll"><div class="pad"><p class="note">Opening your campaign…</p></div></main>`; return; }
   if (!S.started){
     renderWelcome();
@@ -1121,6 +1129,17 @@ function render(){
   v();
   if (U.sheet) app.insertAdjacentHTML("beforeend", sheetHTML());
   wireCommon();
+}
+
+/* ---------- outside claude.ai ---------- */
+function renderGate(){
+  app.innerHTML = `<header class="bar"><div class="wordmark"><span class="light" aria-hidden="true"></span>Lead Week</div></header>
+  <main class="scroll"><div class="pad hero">
+    <span class="mono">Runs inside Claude</span>
+    <h1>Open Lead Week on claude.ai.</h1>
+    <p class="prose">Lead Week is a Claude artifact. Claude plays every character, the coach and your mentor, and your progress is saved to your Claude account. None of that works when the page is opened on its own, so there's nothing to play here.</p>
+    <p class="prose">Open the Lead Week artifact on claude.ai while signed in, and allow the access it asks for.</p>
+  </div></main>`;
 }
 
 /* ---------- welcome / setup ---------- */
