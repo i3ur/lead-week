@@ -31,7 +31,7 @@ A single-file HTML leadership simulation, published as a private claude.ai Artif
 ## Recent changes (Nov 2026)
 - Fixed the debrief crash (read-only db data); specific, code-bearing coach error messages.
 - Debrief "What X didn't say" is now guess-first: the player saves a private guess (`st.guess` on the item), the truth stays hidden until that week's coffee (`weekCoffeeDone`), Ines compares guesses with the truth (`inesWeekData`, `inesPrompt`). In practice drills it reveals right after the guess.
-- Settings has "Download my campaign": saves `{app, format:1, exported, campaign, items}` as JSON via the `downloads` capability. No import yet.
+- Settings has "Download my campaign": saves `{app, format:1, exported, campaign, items}` as JSON via the `downloads` capability. Import: "Restore from a file" in Settings and "Restore a backup" on the welcome screen (`parseBackup`, `pickBackup`, `applyImport`). It validates `app` and `format`, shows a confirm sheet, replaces `S` and `I`, saves them and deletes stale item docs. Tested outside claude.ai with a fake file input; the real file picker and db writes still need a check on claude.ai.
 - Repo created with README, MANIFEST, DESIGN, this file.
 
 ## Status
@@ -41,7 +41,6 @@ Week 1 played and liked by the owner. Weeks 2 to 8 are written but not yet playe
 - Split content (people, scenarios, hidden truths, prompts) from the engine into data files with a small bundling step, so adding weeks or scenarios is easier.
 - Let the player review old guesses vs truth in one place (a "reads" log) as a skill trend.
 - Difficulty-linked reveal timing for the guess flow (for example Tough: reveal only at season end).
-- Import of a campaign backup (export exists; restore does not). Restore would replace `S` and `I`, then `saveCampaign()` and `saveItem()` for each item.
 
 ## Conventions
 - Keep it one self-contained file with no build step unless the content split above is done.

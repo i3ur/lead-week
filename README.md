@@ -6,6 +6,23 @@ Nobody teaches you how to lead engineers. You get promoted for being good at cod
 
 Lead Week is a leadership simulator that lets you make those first mistakes somewhere safe. You're hired from outside as tech lead of a payments team at Ledgerly, a fictional fintech. You have eight weeks to earn trust, ship a risky migration and keep your people.
 
+## Play it
+
+Lead Week runs on [claude.ai](https://claude.ai), where Claude plays every character. You need a Claude account. Each reply uses your own Claude usage, and a full week is roughly an hour of play. Your progress is saved to your account, not to this repo.
+
+<!-- TODO: add "Play the shared copy" link here once the artifact is shared. The owner's current artifact link is private. -->
+
+**Run your own copy**
+
+1. Download [`index.html`](index.html) from this repo.
+2. In a new claude.ai chat, attach the file and send: *"Publish this file as an artifact, exactly as it is, and don't change anything."*
+3. Open the artifact and allow the access it asks for. That permission is how the characters, the coach and Ines talk to you, and how your progress is saved.
+4. Pick a difficulty and a company, then press **Start your Thursday**.
+
+Opened anywhere else, you can click through the interface, but the characters can't answer and nothing saves.
+
+Your copy is separate from everyone else's. To update it, repeat steps 1 and 2 with the newer file. Download a backup from Settings first.
+
 ## What it feels like
 
 - **Real conversations, in your own words.** There are no multiple-choice answers. You type what you'd actually say, and the person on the other side replies like a human: guarded, defensive, relieved or quietly hurt.

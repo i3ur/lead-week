@@ -1110,7 +1110,12 @@ function wireCommon(){
 /* ================= RENDER ================= */
 function render(){
   if (U.loading){ app.innerHTML = `${topBar("")}<main class="scroll"><div class="pad"><p class="note">Opening your campaign…</p></div></main>`; return; }
-  if (!S.started) return renderWelcome();
+  if (!S.started){
+    renderWelcome();
+    if (U.sheet) app.insertAdjacentHTML("beforeend", sheetHTML());
+    wireSheet();
+    return;
+  }
   const v = {home:renderHome, person:renderPerson, scene:renderScene, chat:renderChat, decide:renderDecide, hire:renderHire, postmortem:renderPostmortem, carry:renderCarry, debrief:renderDebrief, drillgen:renderDrillGen}[U.view] || renderHome;
   v();
   if (U.sheet) app.insertAdjacentHTML("beforeend", sheetHTML());
@@ -1134,6 +1139,7 @@ function renderWelcome(){
       ${Object.entries(COMPANIES).map(([k, v]) => `<label class="opt"><input type="radio" name="comp" value="${k}" ${s.company === k ? "checked" : ""}><span><strong>${v.label}</strong><span>${v.blurb}</span></span></label>`).join("")}
     </fieldset>
     <button class="cta" id="start">Start your Thursday</button>
+    <div class="row"><button class="ghost" id="restore">Restore a backup</button></div>
     <p class="note">Each situation is a conversation in your own words. A coach debriefs you afterwards, including what the other person was really thinking. You can change difficulty later.</p>
   </div></main>`;
   $("#start").onclick = () => {
@@ -1141,6 +1147,7 @@ function renderWelcome(){
     S.settings.company = ($("input[name=comp]:checked") || {}).value || "scaleup";
     S.started = true; startWeek(1); go("home", {tab:"week"});
   };
+  $("#restore").onclick = pickBackup;
 }
 
 /* ---------- home ---------- */
@@ -1604,11 +1611,22 @@ function sheetHTML(){
       <fieldset class="choice"><legend class="mono">Difficulty · applies from your next conversation</legend>
       ${Object.entries(DIFFS).map(([k, v]) => `<label class="opt"><input type="radio" name="sdiff" value="${k}" ${S.settings.difficulty === k ? "checked" : ""}><span><strong>${v.label}</strong><span>${v.blurb}</span></span></label>`).join("")}</fieldset>
       <div class="card"><span class="mono">Company</span><strong>${esc(company().label)}</strong><span class="note">${esc(company().blurb)}. To switch, start a new campaign.</span></div>
+      <div class="card"><span class="mono">Backup</span><span class="note">Your progress is saved in this artifact on claude.ai, nowhere else. Download a copy as a file to keep it safe, or restore one you downloaded earlier.</span><div class="row"><button class="ghost" id="sh-export">Download my campaign</button><button class="ghost" id="sh-import">Restore from a file</button></div><p class="err" id="exerr" role="alert"></p></div>
       <div class="row"><button class="cta" id="sh-no">Done</button>${S.started ? `<button class="ghost danger" id="sh-reset">Start a new campaign</button>` : ""}</div></div></div>`;
+  }
+  if (U.sheet === "import" && U.imp){
+    const m = U.imp;
+    if (m.err) return `<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><h2 id="sh-t">Couldn't restore that file</h2>
+      <p class="prose">${esc(m.err)}</p><div class="row"><button class="cta" id="sh-no">Close</button></div></div></div>`;
+    const x = m.sum;
+    return `<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><h2 id="sh-t">Restore this campaign?</h2>
+      <div class="card"><strong>${x.started ? esc(x.week) : "Not started yet"}</strong><span class="note">${esc(x.company)} · ${esc(x.difficulty)} · ${x.items} situation${x.items === 1 ? "" : "s"} played${x.date ? " · saved " + esc(x.date) : ""}</span></div>
+      ${S.started ? `<p class="prose">This replaces your current campaign. It can't be undone, so download a backup of it first if you want to keep it.</p>` : ""}
+      <div class="row"><button class="cta" id="sh-yes">Restore</button><button class="ghost" id="sh-no">Cancel</button></div></div></div>`;
   }
   if (U.sheet === "reset"){
     return `<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><h2 id="sh-t">Start a new campaign?</h2>
-      <p class="prose">Your current team, relationships, notes, growth and journal will be erased. This can't be undone.</p>
+      <p class="prose">Your current team, relationships, notes, growth and journal will be erased. This can't be undone. You can download a backup first in Settings.</p>
       <div class="row"><button class="cta danger-bg" id="sh-yes">Erase and start over</button><button class="ghost" id="sh-no">Keep my campaign</button></div></div></div>`;
   }
   return "";
@@ -1623,9 +1641,70 @@ function wireSheet(){
   if (U.sheet === "settings"){
     $$("input[name=sdiff]").forEach(r => r.onchange = () => { S.settings.difficulty = r.value; saveCampaign(); });
     const rs = $("#sh-reset"); if (rs) rs.onclick = () => { U.sheet = "reset"; render(); };
+    const ex = $("#sh-export"); if (ex) ex.onclick = exportCampaign;
+    const im = $("#sh-import"); if (im) im.onclick = pickBackup;
   }
+  if (U.sheet === "import" && U.imp && !U.imp.err) $("#sh-yes").onclick = applyImport;
   if (U.sheet === "reset") $("#sh-yes").onclick = resetCampaign;
   const first = $(".sheet .cta"); if (first) first.focus();
+}
+async function exportCampaign(){
+  const err = $("#exerr"); if (err) err.textContent = "";
+  const dl = await use("downloads");
+  if (!dl){ if (err) err.textContent = "Downloads aren't available in this view. Open the page on claude.ai while signed in."; return; }
+  const now = new Date();
+  const data = {app:"lead-week", format:1, exported:now.toISOString(), campaign:S, items:I};
+  try{ await dl.save({filename:"lead-week-backup-" + now.toISOString().slice(0, 10) + ".json", data:JSON.stringify(data, null, 2)}); }
+  catch(e){
+    if (e && e.code === "declined") return;
+    const m = $("#exerr"); if (m) m.textContent = "Couldn't save the file" + (e && e.code ? " (" + e.code + ")" : "") + ". Try again.";
+  }
+}
+/* ---------- import ---------- */
+function parseBackup(text){
+  let d;
+  try { d = JSON.parse(text); } catch(e){ return {err:"That isn't a Lead Week backup. The file couldn't be read as JSON."}; }
+  if (!d || typeof d !== "object" || d.app !== "lead-week") return {err:"That isn't a Lead Week backup file."};
+  if (typeof d.format !== "number" || d.format > 1) return {err:"This backup comes from a newer version of Lead Week. Update the app and try again."};
+  const c = d.campaign;
+  if (!c || typeof c !== "object" || typeof c.cid !== "string" || !c.cid || typeof c.week !== "number" || !c.rel || typeof c.rel !== "object") return {err:"The backup is missing its campaign data."};
+  const items = d.items && typeof d.items === "object" && !Array.isArray(d.items) ? d.items : {};
+  const clean = {};
+  Object.keys(items).forEach(id => { if (items[id] && typeof items[id] === "object" && !Array.isArray(items[id])) clean[id] = items[id]; });
+  const st = c.settings || {};
+  const when = d.exported ? new Date(d.exported) : null;
+  return {
+    campaign:JSON.parse(JSON.stringify(c)), items:JSON.parse(JSON.stringify(clean)),
+    sum:{started:!!c.started, week:c.seasonDone ? "Season complete" : "Week " + c.week, company:(COMPANIES[st.company] || COMPANIES.scaleup).label,
+      difficulty:(DIFFS[st.difficulty] || DIFFS.realistic).label, items:Object.keys(clean).length, date:when && !isNaN(when) ? when.toISOString().slice(0, 10) : ""}
+  };
+}
+function pickBackup(){
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = ".json,application/json";
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    let text = "";
+    try { text = await f.text(); } catch(e){ U.imp = {err:"The file couldn't be opened."}; U.sheet = "import"; render(); return; }
+    U.imp = parseBackup(text); U.sheet = "import"; render();
+  };
+  inp.click();
+}
+async function applyImport(){
+  const m = U.imp; if (!m || m.err) return;
+  S = Object.assign(freshCampaign(), m.campaign);
+  S.settings = Object.assign({difficulty:"realistic", company:"scaleup"}, m.campaign.settings);
+  I = m.items;
+  Object.values(I).forEach(st => { if (st.status === "reviewing" && !st.debrief) st.err = st.err || "The review was interrupted. Try again."; });
+  U.imp = null; U.practice = null; U.sheet = null; U.tab = "week"; U.view = "home"; U.banner = null;
+  saveCampaign(); Object.keys(I).forEach(saveItem); render();
+  if (saveOK){
+    try{
+      const keep = new Set(Object.keys(I).map(id => "i_" + S.cid + "_" + id));
+      const snap = await col().get();
+      for (const d of snap.docs){ if (d.id.startsWith("i_") && !keep.has(d.id)) { try { await col().doc(d.id).delete(); } catch(e){} } }
+    }catch(e){}
+  }
 }
 async function resetCampaign(){
   const old = S.cid, settings = Object.assign({}, S.settings);
