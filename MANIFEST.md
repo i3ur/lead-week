@@ -1,7 +1,7 @@
 # Artifact manifest
 
 - Title: Lead Week
-- Capabilities: `sample`, `db`, `user` (declared as `{"db":{},"sample":{},"user":{}}`)
+- Capabilities: `sample`, `db`, `user`, `downloads` (declared as `{"db":{},"downloads":{},"sample":{},"user":{}}`)
 - Runtime contract: 0.2.96 (pinned; do not upgrade without testing)
 - Fonts: Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono (Google Fonts)
 

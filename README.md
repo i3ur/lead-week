@@ -10,8 +10,6 @@ Lead Week is a leadership simulator that lets you make those first mistakes some
 
 Lead Week runs on [claude.ai](https://claude.ai), where Claude plays every character. You need a Claude account. Each reply uses your own Claude usage, and a full week is roughly an hour of play. Your progress is saved to your account, not to this repo.
 
-<!-- TODO: add "Play the shared copy" link here once the artifact is shared. The owner's current artifact link is private. -->
-
 **Run your own copy**
 
 1. Download [`index.html`](index.html) from this repo.

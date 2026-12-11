@@ -28,10 +28,10 @@ A single-file HTML leadership simulation, published as a private claude.ai Artif
 - **Nested template literals.** Most prompts and views are big template strings; watch for backticks and `${` inside them when editing.
 - **Practice vs real.** Practice drills and replays use a separate in-memory state and must never change the campaign (`applyDebrief` is skipped there).
 
-## Recent changes (Nov 2026)
+## Recent changes (Nov to Dec 2026)
 - Fixed the debrief crash (read-only db data); specific, code-bearing coach error messages.
 - Debrief "What X didn't say" is now guess-first: the player saves a private guess (`st.guess` on the item), the truth stays hidden until that week's coffee (`weekCoffeeDone`), Ines compares guesses with the truth (`inesWeekData`, `inesPrompt`). In practice drills it reveals right after the guess.
-- Settings has "Download my campaign": saves `{app, format:1, exported, campaign, items}` as JSON via the `downloads` capability. Import: "Restore from a file" in Settings and "Restore a backup" on the welcome screen (`parseBackup`, `pickBackup`, `applyImport`). It validates `app` and `format`, shows a confirm sheet, replaces `S` and `I`, saves them and deletes stale item docs. Tested outside claude.ai with a fake file input; the real file picker and db writes still need a check on claude.ai.
+- Settings has "Download my campaign": saves `{app, format:1, exported, campaign, items}` as JSON via the `downloads` capability. Import: "Restore from a file" in Settings and "Restore a backup" on the welcome screen (`parseBackup`, `pickBackup`, `applyImport`). It validates `app` and `format`, shows a confirm sheet, replaces `S` and `I`, saves them and deletes stale item docs. Restore is refused while a reply, drill setup or review is running (`workRunning`), and `saveItem` skips queued writes whose campaign was replaced. Tested outside claude.ai with a fake file input; the real file picker and db writes still need a check on claude.ai.
 - Repo created with README, MANIFEST, DESIGN, this file.
 
 ## Status
