@@ -1,6 +1,6 @@
 # Handover
 
-For any agent (or person) continuing work on Lead Week. Read this first, then `README.md`, `MANIFEST.md`, `DESIGN.md`.
+For any agent (or person) continuing work on Lead Week. Read this first, then `README.md`, `MANIFEST.md`, `DESIGN.md`. `SETUP.md` is what a player's Claude follows to publish its own copy; keep its capabilities and contract in step with `MANIFEST.md`.
 
 ## What this is
 A single-file HTML leadership simulation, published as a private claude.ai Artifact (title "Lead Week"). The player is a new tech lead hired from outside into a payments team at a fictional company (Ledgerly) and plays 8 weeks. Each week has situations (chats, a group decision, an incident, a hire, an interview) and a Friday coffee with the mentor Ines. After each situation a coach gives a debrief. Characters, coach and Ines are all played by Claude via the artifact `sample` capability.

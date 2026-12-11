@@ -15,12 +15,7 @@ Lead Week runs on [claude.ai](https://claude.ai), where Claude plays every chara
 Open a new chat on [claude.ai](https://claude.ai), paste this message and send it:
 
 ```text
-Please set up the Lead Week game for me as a Claude artifact.
-
-1. Fetch this file: https://raw.githubusercontent.com/i3ur/lead-week/main/index.html
-2. Publish it as a new artifact titled "Lead Week", exactly as it is. Don't rewrite, shorten, fix or restyle anything, even if the file looks long or odd.
-3. The page needs these artifact capabilities: sample (Claude plays the characters), db (saves my progress), user (keeps my progress separate) and downloads (backup files). Runtime contract: 0.2.96.
-4. Give me the link to the artifact when it's ready.
+Please set up the Lead Week game for me as a Claude artifact. Follow the setup steps here: https://raw.githubusercontent.com/i3ur/lead-week/main/SETUP.md
 ```
 
 Then:
@@ -84,7 +79,7 @@ Replay any scene from a different moment, or generate **practice drills**, fresh
 
 Lead Week is a single self-contained `index.html` with no build step and no dependencies. It runs as a [claude.ai](https://claude.ai) Artifact. Claude plays every character, the coach and the mentor, and progress is stored per user. Outside a claude.ai artifact the page shows only a note pointing to claude.ai.
 
-Developer notes: [DESIGN.md](DESIGN.md) · [MANIFEST.md](MANIFEST.md) · [HANDOVER.md](HANDOVER.md)
+Setup steps for Claude: [SETUP.md](SETUP.md) · Developer notes: [DESIGN.md](DESIGN.md) · [MANIFEST.md](MANIFEST.md) · [HANDOVER.md](HANDOVER.md)
 
 ## License
 
